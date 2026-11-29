@@ -195,7 +195,7 @@ B identified the overlap as an existing booking conflict and kept the output con
 | E7 | long input | reject before adapter | fallback, spy recorded zero calls | pass | E7 F3: a 500-character label never reaches the adapter |
 | E8 | timeout | fallback at deadline | unresolved at 19 ms, fallback at 20 ms | pass | E8 F4: timeout resolves to fallback at the specified deadline |
 | E9 | simulated API failure | reason-based fallback | overlap explanation returned as fallback | pass | E9 F4: a rejected adapter returns a reason-based fallback |
-| UI | deterministic result stays authoritative | Status and explanation remain separate | Code trace confirmed separate state. Browser check was blocked. | not run | Run Check availability, then Explain availability with failure simulation off and on. |
+| UI | deterministic result stays authoritative | Available stays unchanged in both scenarios | Available stayed unchanged after both the generated explanation and the simulated API failure. | pass | Clicked Check availability, then Explain availability. Enabled Simulate API failure and clicked Explain availability again. |
 
 ### 6.2 The run after the feature
 
@@ -486,6 +486,6 @@ The full unit suite and production build passed. The live browser demonstration 
 ## 10. Reflection
 
 <!-- Write your reflection below this line -->
-
+I used Codex to add the Explain availability button. The booking checker still decides if the room is free. The new button just tells the student why. I tried the normal explanation in the browser and then turned on Simulate API failure. The status stayed Available both times, but the second explanation was marked as a fallback. Test E9 checks this fallback by making the adapter throw an error. The review also found V1. An old explanation could show up after the student changed the time and checked again. The fix ignores that old answer so the explanation matches the current result.
 Student reflection pending. Use your own words about what you verified in V1 or V2 and how an E1–E9 test exercised the contract.
 

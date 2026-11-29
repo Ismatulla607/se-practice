@@ -2,7 +2,7 @@ schema: 1
 week: "11"
 student:
   name: Dulat Ismatulla
-  student_id: ""
+  student_id: "24B031734"
   github: Ismatulla607
 assistant:
   tool: ChatGPT Codex
@@ -14,7 +14,7 @@ reviewer:
   same_model_as_builder: yes
 project:
   starting_point: week-10
-  baseline_commit: ba1392f
+  baseline_commit: 604495b
   language: ts
   vitest: 2.1.9
 feature:
@@ -31,11 +31,11 @@ decision:
   fixed: [V1, V2]
   demo_ready: no
 checker:
-  pass: 23
-  fail: 2
-  error: 2
-  commit: b39e2d3
-  known_fails: [E1, E2, L7, L12]
+  pass: 27
+  fail: 0
+  error: 0
+  commit: ffc3790
+  known_fails: []
 review_findings:
   - "V1: stale explanation after a recheck, confirmed and fixed"
   - "V2: invalid runtime input bypassed validation, confirmed and fixed"
