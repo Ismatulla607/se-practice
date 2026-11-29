@@ -11,25 +11,32 @@ type BookingInput = {
   bookings: Interval[];
 };
 
-export function canBook({
+export type AvailabilityReason =
+  | 'available' | 'invalid_time' | 'past_time' | 'too_long' | 'room_blocked' | 'overlap';
+
+export function availabilityReason({
   start,
   end,
   now,
   blocked,
   bookings,
-}: BookingInput): boolean {
-  if (![start, end, now].every(Number.isInteger)) return false;
-  if (!(0 <= now && now <= 1440)) return false;
-  if (!(0 <= start && start < end && end <= 1440)) return false;
-  if (!(start > now)) return false;
-  if (end - start > 120) return false;
-  if (blocked) return false;
+}: BookingInput): AvailabilityReason {
+  if (![start, end, now].every(Number.isInteger)) return 'invalid_time';
+  if (!(0 <= now && now <= 1440)) return 'invalid_time';
+  if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time';
+  if (!(start > now)) return 'past_time';
+  if (end - start > 120) return 'too_long';
+  if (blocked) return 'room_blocked';
 
   for (const b of bookings) {
     if (start < b.end && end > b.start) {
-      return false;
+      return 'overlap';
     }
   }
 
-  return true;
+  return 'available';
+}
+
+export function canBook(input: BookingInput): boolean {
+  return availabilityReason(input) === 'available';
 }

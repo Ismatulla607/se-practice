@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
+import { explainAvailability, mockAdapter } from './explain';
+import type { ExplanationInput } from './explain';
 
 type Interval = { start: number; end: number };
 type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
@@ -26,10 +28,33 @@ export default function App() {
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
 
+  const [checkedRequest, setCheckedRequest] = useState<ExplanationInput | null>(null);
+  const [explanation, setExplanation] = useState<Awaited<ReturnType<typeof explainAvailability>> | null>(null);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [explaining, setExplaining] = useState(false);
+
+  function clearDecision() {
+    setResult(null);
+    setCheckedRequest(null);
+    setExplanation(null);
+    setError('');
+  }
+
+  async function explain() {
+    if (!checkedRequest) return;
+    setExplanation(null);
+    setExplaining(true);
+    const adapter = simulateFailure
+      ? async () => { throw new Error('Simulated adapter failure'); }
+      : mockAdapter;
+    setExplanation(await explainAvailability(checkedRequest, adapter));
+    setExplaining(false);
+  }
+
   const room = ROOMS.find(r => r.id === roomId)!;
 
   function check() {
-    setResult(null);
+    clearDecision();
 
     if (!start || !now || (!end && !endOfDay)) {
       setError('Fill in the current time, the start and the end.');
@@ -46,12 +71,21 @@ export default function App() {
       setError('');
     }
 
-    const ok = canBook({
+    const input = {
       start: s,
       end: e,
       now: n,
       blocked: blocked || room.blocked,
       bookings: room.bookings,
+    };
+    const ok = canBook(input);
+
+    setCheckedRequest({
+      roomLabel: room.name,
+      start,
+      end: endOfDay ? '24:00' : end,
+      isAvailable: ok,
+      reasonCode: availabilityReason(input),
     });
 
     setResult(ok);
@@ -64,7 +98,7 @@ export default function App() {
       <div className="row">
         <label>
           Room
-          <select value={roomId} onChange={e => { setRoomId(e.target.value); setResult(null); setError(''); }}>
+          <select value={roomId} onChange={e => { setRoomId(e.target.value); clearDecision(); }}>
             {ROOMS.map(r => (
               <option key={r.id} value={r.id}>
                 {r.name}
@@ -78,7 +112,7 @@ export default function App() {
           <input
             type="time"
             value={now}
-            onChange={e => { setNow(e.target.value); setResult(null); setError(''); }}
+            onChange={e => { setNow(e.target.value); clearDecision(); }}
           />
         </label>
 
@@ -87,7 +121,7 @@ export default function App() {
           <input
             type="time"
             value={start}
-            onChange={e => { setStart(e.target.value); setResult(null); setError(''); }}
+            onChange={e => { setStart(e.target.value); clearDecision(); }}
           />
         </label>
 
@@ -97,7 +131,7 @@ export default function App() {
             type="time"
             value={end}
             disabled={endOfDay}
-            onChange={e => { setEnd(e.target.value); setResult(null); setError(''); }}
+            onChange={e => { setEnd(e.target.value); clearDecision(); }}
           />
         </label>
 
@@ -105,7 +139,7 @@ export default function App() {
           <input
             type="checkbox"
             checked={endOfDay}
-            onChange={e => { setEndOfDay(e.target.checked); setResult(null); setError(''); }}
+            onChange={e => { setEndOfDay(e.target.checked); clearDecision(); }}
           />
           Ends at 24:00
         </label>
@@ -114,7 +148,7 @@ export default function App() {
           <input
             type="checkbox"
             checked={blocked}
-            onChange={e => { setBlocked(e.target.checked); setResult(null); setError(''); }}
+            onChange={e => { setBlocked(e.target.checked); clearDecision(); }}
           />
           Room blocked
         </label>
@@ -128,6 +162,27 @@ export default function App() {
         <p className={`result ${result ? 'available' : 'unavailable'}`}>
           {result ? 'Available' : 'Unavailable'}
         </p>
+      )}
+
+      {checkedRequest && (
+        <section aria-label="Availability explanation">
+          <button onClick={explain} disabled={explaining}>Explain availability</button>
+          <label className="inline">
+            <input
+              type="checkbox"
+              checked={simulateFailure}
+              onChange={e => setSimulateFailure(e.target.checked)}
+            />
+            Simulate API failure
+          </label>
+          {explanation && (
+            <p role="status">
+              <strong>{explanation.source === 'generated' ? 'Generated explanation (mock)' : 'Fallback explanation'}</strong>
+              <br />
+              {explanation.explanation}
+            </p>
+          )}
+        </section>
       )}
 
       <h2>Existing bookings</h2>
