@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { availabilityReason, canBook } from './booking';
 import { explainAvailability, mockAdapter } from './explain';
 import type { ExplanationInput } from './explain';
@@ -33,7 +33,11 @@ export default function App() {
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [explaining, setExplaining] = useState(false);
 
+  const explanationGeneration = useRef(0);
+
   function clearDecision() {
+    explanationGeneration.current++;
+    setExplaining(false);
     setResult(null);
     setCheckedRequest(null);
     setExplanation(null);
@@ -42,12 +46,15 @@ export default function App() {
 
   async function explain() {
     if (!checkedRequest) return;
+    const generation = ++explanationGeneration.current;
     setExplanation(null);
     setExplaining(true);
     const adapter = simulateFailure
       ? async () => { throw new Error('Simulated adapter failure'); }
       : mockAdapter;
-    setExplanation(await explainAvailability(checkedRequest, adapter));
+    const answer = await explainAvailability(checkedRequest, adapter);
+    if (generation !== explanationGeneration.current) return;
+    setExplanation(answer);
     setExplaining(false);
   }
 
