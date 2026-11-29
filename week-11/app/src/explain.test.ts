@@ -75,3 +75,38 @@ test('E9 F4: a rejected adapter returns a reason-based fallback', async () => {
     source: 'fallback', explanation: 'The room is unavailable because the request overlaps an existing booking.',
   });
 });
+
+test('V2 F3: null and non-string reason codes never reach the adapter', async () => {
+  const adapter = vi.fn(mockAdapter);
+  const invalidInputs: unknown[] = [null, undefined, { ...checkedInput('10:30', '11:30'), reasonCode: ['overlap'] }];
+  for (const input of invalidInputs) {
+    await expect(explainAvailability(input as ReturnType<typeof checkedInput>, adapter))
+      .resolves.toMatchObject({ source: 'fallback', explanation: 'Enter a valid room and request time to get an explanation.' });
+  }
+  expect(adapter).not.toHaveBeenCalled();
+});
+
+test('F2: contradictory, invented and excessive explanations fall back', async () => {
+  const input = checkedInput();
+  const untrusted = [
+    'The room is unavailable.',
+    'The room is available at 15:00.',
+    'The room is available for the requested time. Ask the librarian.',
+    'x'.repeat(281),
+  ];
+  for (const explanation of untrusted) {
+    expect(await explainAvailability(input, async () => ({ explanation }))).toEqual({
+      explanation: 'The room is available for the requested time.', source: 'fallback',
+    });
+  }
+  expect(await explainAvailability(input, async () => ({ explanation: 'The room is available.' })))
+    .toEqual({ explanation: 'The room is available.', source: 'generated' });
+});
+
+test('F1/F3: end of day is accepted and malformed clock time is rejected', async () => {
+  const input = checkedInput('23:00', '24:00');
+  expect((await explainAvailability(input)).source).toBe('generated');
+  const adapter = vi.fn(mockAdapter);
+  expect((await explainAvailability({ ...input, start: '23:00\n' }, adapter)).source).toBe('fallback');
+  expect(adapter).not.toHaveBeenCalled();
+});

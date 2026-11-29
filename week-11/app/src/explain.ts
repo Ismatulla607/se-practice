@@ -22,7 +22,16 @@ const messages: Record<AvailabilityReason, string> = {
   overlap: 'The room is unavailable because the request overlaps an existing booking.',
 };
 
-const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$(?![\s\S])/;
+const invalidRequest: ExplanationResult = {
+  explanation: 'Enter a valid room and request time to get an explanation.',
+  source: 'fallback',
+};
+
+const alternativeMessages: Partial<Record<AvailabilityReason, string>> = {
+  available: 'The room is available.',
+  overlap: 'The room is unavailable because the request overlaps with an existing booking.',
+};
 
 export const mockAdapter: ExplanationAdapter = async ({ reasonCode }) => ({
   explanation: messages[reasonCode],
@@ -33,13 +42,16 @@ export async function explainAvailability(
   adapter: ExplanationAdapter = mockAdapter,
   timeoutMs = 800,
 ): Promise<ExplanationResult> {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return { ...invalidRequest };
+
   const roomLabel = typeof input.roomLabel === 'string' ? input.roomLabel.trim() : '';
   if (!roomLabel || roomLabel.length > 60 ||
       typeof input.start !== 'string' || !clock.test(input.start) ||
       typeof input.end !== 'string' || !(clock.test(input.end) || input.end === '24:00') ||
+      typeof input.reasonCode !== 'string' ||
       !Object.prototype.hasOwnProperty.call(messages, input.reasonCode) ||
       typeof input.isAvailable !== 'boolean' || input.isAvailable !== (input.reasonCode === 'available')) {
-    return { explanation: 'Enter a valid room and request time to get an explanation.', source: 'fallback' };
+    return { ...invalidRequest };
   }
 
   const message = messages[input.reasonCode];
@@ -57,8 +69,8 @@ export async function explainAvailability(
         typeof output.explanation !== 'string') return fallback;
 
     const explanation = output.explanation.trim();
-    const alternate = message.replace('The room is', input.isAvailable ? 'This room is' : 'This room is');
-    if (explanation !== message && explanation !== alternate) return fallback;
+    // Limit adapter output to reviewed wording for this deterministic reason.
+    if (explanation !== message && explanation !== alternativeMessages[input.reasonCode]) return fallback;
     return { explanation, source: 'generated' };
   } catch {
     return fallback;
