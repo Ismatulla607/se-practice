@@ -1,0 +1,49 @@
+schema: 1
+week: "11"
+student:
+  name: Dulat Ismatulla
+  student_id: "24B031734"
+  github: Ismatulla607
+assistant:
+  tool: ChatGPT Codex
+  model: not displayed
+  environment: other
+reviewer:
+  tool: Separate Codex review agent
+  model: not displayed
+  same_model_as_builder: yes
+project:
+  starting_point: week-10
+  baseline_commit: 604495b
+  language: ts
+  vitest: 2.1.9
+feature:
+  adapter: mock
+  timeout_ms: 800
+  prompt_chosen: B
+counts:
+  tests_baseline: 20
+  tests_final: 32
+  cases_run: 9
+  findings_verified: 4
+  findings_confirmed: 3
+decision:
+  fixed: [V1, V2]
+  demo_ready: no
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: ffc3790
+  known_fails: []
+review_findings:
+  - "V1: stale explanation after a recheck, confirmed and fixed"
+  - "V2: invalid runtime input bypassed validation, confirmed and fixed"
+  - "V3: duplicate deterministic evaluation, confirmed"
+  - "V4: possible continued work after timeout, plausible for a future adapter"
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
