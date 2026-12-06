@@ -1,0 +1,13 @@
+diff --git a/tmp/sis-booking-r1.ts b/src/booking.ts
+index 5392095..3ce4f5d 100644
+--- a/tmp/sis-booking-r1.ts
++++ b/src/booking.ts
+@@ -21,7 +21,7 @@ export function availabilityReason({
+   blocked,
+   bookings,
+ }: BookingInput): AvailabilityReason {
+-  if (![start, end, now].every(Number.isInteger) ||
++  if (typeof blocked !== 'boolean' || ![start, end, now].every(Number.isInteger) ||
+       !Array.isArray(bookings) || bookings.some(b => !b ||
+         !Number.isInteger(b.start) || !Number.isInteger(b.end) ||
+         b.start < 0 || b.start >= b.end || b.end > 1440)) return 'invalid_time';

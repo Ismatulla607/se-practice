@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: AC1: past and invalid requests rejected
+ok 1 - AC1: past and invalid requests rejected
+  ---
+  duration_ms: 0.841673
+  type: 'test'
+  ...
+# Subtest: AC2: duration limit
+ok 2 - AC2: duration limit
+  ---
+  duration_ms: 0.123666
+  type: 'test'
+  ...
+# Subtest: AC3: blocked room rejected
+ok 3 - AC3: blocked room rejected
+  ---
+  duration_ms: 0.170146
+  type: 'test'
+  ...
+# Subtest: AC4: overlap rejected; touching allowed
+ok 4 - AC4: overlap rejected; touching allowed
+  ---
+  duration_ms: 0.111296
+  type: 'test'
+  ...
+# Subtest: AC5: checks preserve fixed bookings and return feedback
+ok 5 - AC5: checks preserve fixed bookings and return feedback
+  ---
+  duration_ms: 0.123545
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46.495415
