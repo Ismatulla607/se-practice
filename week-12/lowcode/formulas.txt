@@ -1,0 +1,9 @@
+G6: =IFERROR(IF(ISNUMBER(B6),IF(AND(B6>=0,B6<1),ROUND(B6*1440,0),-1),IF(REGEXMATCH(TO_TEXT(B6),"^([01][0-9]|2[0-3]):[0-5][0-9]$"),VALUE(LEFT(B6,2))*60+VALUE(RIGHT(B6,2)),-1)),-1)
+H6: =IFERROR(IF(ISNUMBER(E6),IF(AND(E6>=0,E6<1),ROUND(E6*1440,0),-1),IF(REGEXMATCH(TO_TEXT(E6),"^([01][0-9]|2[0-3]):[0-5][0-9]$"),VALUE(LEFT(E6,2))*60+VALUE(RIGHT(E6,2)),-1)),-1)
+I6: =IFERROR(IF(OR(G6<0,H6<0,NOT(ISNUMBER(C6)),C6<>INT(C6),C6<=0,G6+C6>1440),"invalid_time",IF(G6<=H6,"past_time",IF(C6>120,"too_long",IF(D6="Yes","room_blocked",IF(OR(AND(G6<$C$2,G6+C6>$B$2),AND(G6<$C$3,G6+C6>$B$3)),"overlap","available"))))),"invalid_time")
+J6: =I6="available"
+K6: =SWITCH(I6,"available","Room is available.","overlap","Booking overlaps.","room_blocked","Room is blocked.","invalid_time","Invalid input.","too_long","Maximum 120 minutes.","past_time","Start must be in the future.")
+L6: =IF(I6=F6,"PASS","FAIL")
+B14: =IF(AND(A2="B1",B2=600,C2=660,A3="B2",B3=840,C3=900),"unchanged","changed")
+C14: =IF(B14="unchanged","PASS","FAIL")
+Fill G6:L6 down through row 12. Use United States locale.

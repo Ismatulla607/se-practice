@@ -1,0 +1,40 @@
+schema: 1
+week: '12'
+student:
+  name: Dulat Ismatulla
+  student_id: 24B031734
+  github: Ismatulla607
+assistant:
+  tool: ChatGPT
+  model: GPT-6.2
+project:
+  starting_point: week-11
+  baseline_commit: af88605
+  language: ts
+  lowcode_builder: Google Sheets
+  lowcode_plan: free (Google Sheets)
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 4
+decision:
+  recommended: code-based
+checker:
+  pass: 16
+  fail: 2
+  error: 0
+  commit: e642c97
+  known_fails: [L7, L12]
+review_findings:
+  - "T7: Both builds allow touching booking boundaries."
+  - "T8: Both builds preserve the original bookings."
+  - "T4: Both builds return invalid_time for zero duration."
+  - "app/src/contract.ts: Validation is separated from presentation."
+honesty:
+  contract_before_build: 'no'
+  booking_rules_unchanged: 'yes'
+  simulated_never_passed: 'yes'
+  only_own_systems_tested: 'yes'
+  outputs_unedited: 'yes'
+  ai_usage_disclosed: 'yes'

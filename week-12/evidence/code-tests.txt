@@ -1,0 +1,11 @@
+T1 available PASS
+T2 overlap PASS
+T3 room_blocked PASS
+T4 invalid_time PASS
+T5 too_long PASS
+T6 past_time PASS
+T7 available PASS
+T8 unchanged PASS
+invalid duration abc invalid_time
+invalid duration -5 invalid_time
+invalid duration <img src=x onerror=alert(1)> invalid_time
