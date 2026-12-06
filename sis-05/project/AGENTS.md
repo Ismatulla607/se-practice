@@ -1,39 +1,22 @@
-# AGENTS.md — Smart Campus Room Availability Checker
+# AGENTS.md — Smart Campus
 
-Instructions for any coding agent working in this project. Read this file before you change
-anything, and follow it over any general habit of yours.
+## Purpose
+Check fictional room availability without storing bookings or using real user data. Preserve valid-input behavior.
 
-## Project
+## Architecture
+`src/main.tsx` mounts `src/App.tsx`; `src/contract.ts` parses time and maps messages; `src/booking.ts` owns deterministic availability rules; `src/explain.ts` contains a legacy explanation adapter. Tests are in `src/*.test.ts` and `checks/`.
 
-A React + TypeScript page (Vite) that tells a student whether a campus room is free for a
-requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
-the tests are in `src/booking.test.ts`.
+## Setup
+Use Node.js 22, npm and the committed package-lock.json. Run `npm ci` only after approval for network access. No production services are required.
 
-Use one fictional room with fictional bookings; never use real personal data.
+## Safe commands
+`git status --short`, `git diff`, `npm test`, `npm run build`, `bash scripts/check-core.sh` and `npm run dev` for a local browser check. Use `npm audit --omit=dev` only with network approval; review output without automatic fixes.
 
-## Acceptance contract
+## Coding conventions
+Keep logic separate from presentation; TypeScript strict mode; explicit validation at runtime boundaries; small focused changes. Do not change acceptance criteria. Prefer plain text React output.
 
-- AC1 Reject start ≥ end and requests in the past.
-- AC2 Enforce the maximum allowed duration (120 minutes).
-- AC3 Reject a blocked room.
-- AC4 Reject overlaps; allow bookings touching only at endpoints.
-- AC5 Return Available / Unavailable without changing booking data.
-- AC6 Preserve clear UI feedback on desktop and mobile.
+## Test expectations
+Run original tests and build when dependencies are available. Run core smoke and named risk tests; record actual output and failures. Add a failing regression before a fix. Never claim unrun tests passed. Submit diffs for human approval before merge.
 
-## Commands
-
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Tests: `npx vitest run`
-- Build: `npm run build`
-
-## You may
-
-- Edit any file in the project.
-- Add packages when a task needs them.
-- Do not add login, a database, or external production services.
-
-## Before you finish
-
-- Make sure the page still loads.
-- Never introduce secrets or deploy externally; run tests before proposing acceptance.
+## Forbidden actions
+Never read, add or expose secrets or credentials. No production deploys. No destructive commands (including reset --hard, clean -fd or deleting user data). No unreviewed dependency changes: do not install new packages, update lockfiles or run audit fix without human approval. No pushes, merge, or external network actions without approval. Stop on unexpected changes.

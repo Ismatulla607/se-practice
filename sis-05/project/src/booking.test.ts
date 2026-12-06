@@ -206,7 +206,7 @@ describe('canBook validation and booking logic', () => {
     expect(result).toBe(false);
   });
 
-  test('X4 - reversed existing booking does not overlap 660–720', () => {
+  test('X4 - R1 - reversed existing booking is rejected', () => {
     const result = canBook({
       start: 660,
       end: 720,
@@ -214,7 +214,7 @@ describe('canBook validation and booking logic', () => {
       blocked: false,
       bookings: [{ start: 700, end: 650 }],
     });
-    expect(result).toBe(true);
+    expect(result).toBe(false);
   });
   test('R2 AC1: fractional minutes are rejected', () => {
     expect(canBook({

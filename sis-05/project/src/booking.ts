@@ -21,7 +21,10 @@ export function availabilityReason({
   blocked,
   bookings,
 }: BookingInput): AvailabilityReason {
-  if (![start, end, now].every(Number.isInteger)) return 'invalid_time';
+  if (typeof blocked !== 'boolean' || ![start, end, now].every(Number.isInteger) ||
+      !Array.isArray(bookings) || bookings.some(b => !b ||
+        !Number.isInteger(b.start) || !Number.isInteger(b.end) ||
+        b.start < 0 || b.start >= b.end || b.end > 1440)) return 'invalid_time';
   if (!(0 <= now && now <= 1440)) return 'invalid_time';
   if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time';
   if (!(start > now)) return 'past_time';
