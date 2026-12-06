@@ -1,0 +1,47 @@
+schema: 1
+assignment: "sis-05"
+student:
+  name: "Dulat Ismatulla"
+  student_id: "24B031734"
+  group: "MON 16:00–19:00"
+  github: "Ismatulla607"
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6.2"
+project:
+  name: "Smart Campus"
+  language: "typescript"
+  origin: "smart-campus"
+  baseline_commit: "58cdab7"
+counts:
+  findings: 6
+  risks: 6
+  risks_confirmed: 5
+  exchanges: 3
+decision:
+  pattern: "not-warranted"
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+checker:
+  pass: 21
+  fail: 2
+  error: 0
+  # Previously observed worktree commit; verify it exists in the actual submission branch.
+  commit: "58aff7d"
+  known_fails: [L7, L14]
+review_findings:
+  - "R1: Invalid stored interval returned available before the guard; regression now passes."
+  - "R2: Missing blocked flag returned available before the guard; regression now passes."
+  - "R3: Baseline AGENTS.md allowed unrestricted edits and package additions; revised policy requires review."
+  - "R4: Student npm audit reported six unresolved vulnerabilities; no automatic dependency upgrade was applied."
+  - "1c: Student ran npm ci and baseline and post-patch builds; the final X4-only edit was followed by passing tests, not another build."
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: no
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
+  findings_personally_verified: no
+  diffs_personally_reviewed: no
