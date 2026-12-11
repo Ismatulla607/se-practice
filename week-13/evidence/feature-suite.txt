@@ -1,0 +1,16 @@
+npm test
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /private/var/folders/mg/z7sltzdj39337_72shkdy94m0000gn/T/week13-runtime-x0unl0sy/app
+
+ ✓ src/explain.test.ts (12 tests) 5ms
+ ✓ src/booking.test.ts (20 tests) 3ms
+ ✓ src/week13-duration.test.ts (3 tests) 1ms
+
+ Test Files  3 passed (3)
+      Tests  35 passed (35)
+   Start at  00:34:01
+   Duration  177ms (transform 34ms, setup 0ms, collect 45ms, tests 9ms, environment 0ms, prepare 94ms)

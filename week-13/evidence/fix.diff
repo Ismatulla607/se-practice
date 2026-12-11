@@ -1,0 +1,41 @@
+diff --git a/week-13/app/src/contract.ts b/week-13/app/src/contract.ts
+index e2ff398..9966b86 100644
+--- a/week-13/app/src/contract.ts
++++ b/week-13/app/src/contract.ts
+@@ -7,6 +7,6 @@ export function parseTime(value:string):number {
+ export function checkAvailability(start:string,durationMinutes:number,roomBlocked:boolean,now:string) {
+   const s=parseTime(start), n=parseTime(now);
+   const reasonCode=availabilityReason({start:s,end:s+durationMinutes,now:n,blocked:roomBlocked,bookings:[...bookings]});
+-  const messages={available:'Room is available.',invalid_time:'Enter a valid time and positive whole duration within the day.',past_time:'Start must be after current time.',too_long:'Maximum duration is 120 minutes.',room_blocked:'Room is blocked.',overlap:'Requested time overlaps a booking.'};
++  const messages={available:'Room is available.',invalid_time:'Enter a valid time and positive whole duration within the day.',past_time:'Start must be after current time.',too_long:`${durationMinutes} minutes is too long. The limit is 120 minutes. Choose 120 minutes or less.`,room_blocked:'Room is blocked.',overlap:'Requested time overlaps a booking.'};
+   return {isAvailable:reasonCode==='available',reasonCode,message:messages[reasonCode]};
+ }
+diff --git a/week-13/app/src/week13-duration.test.ts b/week-13/app/src/week13-duration.test.ts
+new file mode 100644
+index 0000000..909ae9d
+--- /dev/null
++++ b/week-13/app/src/week13-duration.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import { bookings, checkAvailability } from './contract';
++
++describe('Week 13 duration feedback regression', () => {
++  it('C3: 121 minutes is too_long and says the limit', () => {
++    const result = checkAvailability('11:30', 121, false, '09:00');
++    expect(result.reasonCode).toBe('too_long');
++    expect(result.isAvailable).toBe(false);
++    expect(result.message).toContain('121');
++    expect(result.message).toContain('120');
++    expect(result.message).toMatch(/choose 120 minutes or less/i);
++  });
++  it('C2: exactly 120 minutes remains available', () => {
++    const result = checkAvailability('11:30', 120, false, '09:00');
++    expect(result.reasonCode).toBe('available');
++    expect(result.isAvailable).toBe(true);
++  });
++  it('C7: checking a request does not mutate the existing bookings', () => {
++    const before = JSON.stringify(bookings);
++    checkAvailability('11:30', 121, false, '09:00');
++    expect(JSON.stringify(bookings)).toBe(before);
++  });
++});
