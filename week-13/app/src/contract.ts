@@ -7,6 +7,6 @@ export function parseTime(value:string):number {
 export function checkAvailability(start:string,durationMinutes:number,roomBlocked:boolean,now:string) {
   const s=parseTime(start), n=parseTime(now);
   const reasonCode=availabilityReason({start:s,end:s+durationMinutes,now:n,blocked:roomBlocked,bookings:[...bookings]});
-  const messages={available:'Room is available.',invalid_time:'Enter a valid time and positive whole duration within the day.',past_time:'Start must be after current time.',too_long:'Maximum duration is 120 minutes.',room_blocked:'Room is blocked.',overlap:'Requested time overlaps a booking.'};
+  const messages={available:'Room is available.',invalid_time:'Enter a valid time and positive whole duration within the day.',past_time:'Start must be after current time.',too_long:`${durationMinutes} minutes is too long. The limit is 120 minutes. Choose 120 minutes or less.`,room_blocked:'Room is blocked.',overlap:'Requested time overlaps a booking.'};
   return {isAvailable:reasonCode==='available',reasonCode,message:messages[reasonCode]};
 }
