@@ -387,4 +387,3 @@ A second actual student-to-assistant exchange is required. Suggested next step: 
 | L8 | Separate student-authored read-only review prompt and reply not supplied. |
 | L16 | Student reflection must be written by the student. |
 | L17 | Only one actual student-to-assistant exchange recorded so far. |
-
