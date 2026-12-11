@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T1",
+    "category": "normal",
+    "request": 5,
+    "stock": 12,
+    "expected": "AVAILABLE"
+  },
+  {
+    "id": "T2",
+    "category": "normal",
+    "request": 12,
+    "stock": 5,
+    "expected": "INSUFFICIENT"
+  },
+  {
+    "id": "T3",
+    "category": "boundary",
+    "request": 1,
+    "stock": 0,
+    "expected": "INSUFFICIENT"
+  },
+  {
+    "id": "T4",
+    "category": "boundary",
+    "request": 100,
+    "stock": 100,
+    "expected": "AVAILABLE"
+  },
+  {
+    "id": "T5",
+    "category": "invalid",
+    "request": 0,
+    "stock": 12,
+    "expected": "INVALID_REQUEST"
+  },
+  {
+    "id": "T6",
+    "category": "invalid",
+    "request": 101,
+    "stock": 12,
+    "expected": "INVALID_REQUEST"
+  },
+  {
+    "id": "T7",
+    "category": "repeated",
+    "request": 5,
+    "stock": 12,
+    "expected": "AVAILABLE"
+  },
+  {
+    "id": "T8",
+    "category": "error",
+    "request": 5,
+    "stock": null,
+    "expected": "STOCK_UNAVAILABLE"
+  },
+  {
+    "id": "T9",
+    "category": "invalid",
+    "request": 2.5,
+    "stock": 12,
+    "expected": "INVALID_REQUEST"
+  },
+  {
+    "id": "T10",
+    "category": "invalid",
+    "request": "<script>",
+    "stock": 12,
+    "expected": "INVALID_REQUEST"
+  },
+  {
+    "id": "T11",
+    "category": "invalid",
+    "request": null,
+    "stock": 12,
+    "expected": "INVALID_REQUEST"
+  },
+  {
+    "id": "T12",
+    "category": "error",
+    "request": 5,
+    "stock": -1,
+    "expected": "STOCK_UNAVAILABLE"
+  }
+]

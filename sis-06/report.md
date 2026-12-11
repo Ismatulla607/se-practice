@@ -143,14 +143,18 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | request=5, stock=12 | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T2 | normal | request=12, stock=5 | INSUFFICIENT | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T3 | boundary | request=1, stock=0 | INSUFFICIENT | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T4 | boundary | request=100, stock=100 | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T5 | invalid | request=0, stock=12 | INVALID_REQUEST | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T6 | invalid | request=101, stock=12 | INVALID_REQUEST | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T7 | repeated | request=5, stock=12 | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T8 | error | request=5, stock=None | STOCK_UNAVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T9 | invalid | request=2.5, stock=12 | INVALID_REQUEST | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T10 | invalid | request=<script>, stock=12 | INVALID_REQUEST | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T11 | invalid | request=None, stock=12 | INVALID_REQUEST | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T12 | error | request=5, stock=-1 | STOCK_UNAVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
 
 ---
 
