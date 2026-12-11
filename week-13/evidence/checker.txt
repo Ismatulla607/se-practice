@@ -20,8 +20,7 @@ PASS   L9   report 8: the AI review read-only, three reviewers, 3+ findings clas
 PASS   L10  report 9.1-9.2: the deck's agent-task prompt as sent, the nine-row task                          the deck's prompt as sent, a bounded nine-row task
 PASS   L11  report 9.3: five gates, the decision consistent with them, the history                           five gates, MERGED, history pasted
 PASS   L12  report 9.4: the evidence trace, consistent with sections 3-7                                     issue, branch, commits, PR, reviewer and status agree with sections 3-9
-FAIL   L13  report 10: the reflection, 80-150 words, naming an issue, a case or a comment                    section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment
+PASS   L13  report 10: the reflection, 80-150 words, naming an issue, a case or a comment                    134 words, specific
 ------------------------------------------------------------------------------
-SUMMARY pass=20 fail=1 error=0   (21 checks)
-Every FAIL or ERROR you keep goes in lab-report.md section 9.5 and in submission.yml known_fails.
-One you report and explain costs you nothing extra. One you hide costs the whole criterion.
+SUMMARY pass=21 fail=0 error=0   (21 checks)
+Files and shape are clean. Whether the review and the merge were real is the grader's reading, on GitHub.

@@ -367,7 +367,7 @@ This is a task specification, not a claim that a background agent has actually e
 
 | Check | Why it stays |
 | --- | --- |
-| L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |
+| none | No failing checks. |
 
 ---
 
@@ -382,3 +382,11 @@ This is a task specification, not a claim that a background agent has actually e
      it is the student's own input. Issue #5's test now pins both the code and the limit." -->
 
 <!-- Write your reflection below this line -->
+
+Before this task, I thought a small change only needs a quick code fix and a test run. This practice helped me understand how important the team process is.
+
+The most useful moment was the code review with Serdar. During the review, I noticed that his message suggested splitting a booking into two parts, but it did not check that both parts were available. After my comment, he changed the message and added an extra check to the test.
+
+Serdar also pointed out a weakness in my regression tests. This helped me see the difference between checking the implementation and checking the expected behaviour.
+
+Even when all 35 tests pass, an independent review can find a problem the developer missed. In future projects, I would like to use this approach even for small changes.
