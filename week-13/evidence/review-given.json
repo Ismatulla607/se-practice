@@ -60,6 +60,12 @@
       "state": "COMMENTED",
       "body": "",
       "commit_id": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "APPROVED",
+      "body": "Both review comments have been addressed. The misleading splitting advice was removed, and the change preserves the booking rules.",
+      "commit_id": "4ad4d09e542ba4fc9610038b9be97cef2cc55001"
     }
   ]
 }

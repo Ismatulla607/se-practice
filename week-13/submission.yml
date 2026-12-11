@@ -22,11 +22,11 @@ counts:
   findings: 6
   findings_confirmed: 5
 checker:
-  pass: 19
-  fail: 2
+  pass: 20
+  fail: 1
   error: 0
-  commit: 8f5e47e
-  known_fails: [L8, L13]
+  commit: b7ed3d2
+  known_fails: [L13]
 review_findings:
   - 'C3: the feature result includes both the actual 121 minutes and the 120 minute limit.'
   - 'C2: the boundary remains available after the message-only change.'

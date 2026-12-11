@@ -217,9 +217,9 @@ Only the too_long message changed, reason code is same and C2/C3 tests pass, so 
 | 1 | Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks. | You are right, splitting does not guarantee both slots are free. I removed the split advice in 4ad4d09, now the message only says "Choose 120 minutes or less." and the C3 test checks there is no "split". | Current head differs from comment commit; inspect subsequent diff. |
 | 2 | The C2 and C3 tests look correct. Is there an existing C7 test confirming that bookings remain unchanged after availability checks? | Yes, T8 in availability.test.js runs T1-T7 (T5 is 121 min) and then checks bookings are still exactly B1 and B2. So C7 is covered, no change. | no — explanation supplied; reviewed head unchanged |
 
-**Decision:** pending current-head approval
+**Decision:** approve
 
-
+Both review comments have been addressed. The misleading splitting advice was removed, and the change preserves the booking rules.
 
 ---
 
@@ -336,6 +336,7 @@ This is a task specification, not a claim that a background agent has actually e
 | Blocker and next step (if NO MERGE) | Merged after all five gates; verified via GitHub. |
 
 ```text
+* b7ed3d2 week-13: complete AI review and agent task
 * 8f5e47e week-13: record approved merge and verification
 *   216704b Merge pull request #17 from Ismatulla607/fix/duration-feedback
 |\  
@@ -366,7 +367,6 @@ This is a task specification, not a claim that a background agent has actually e
 
 | Check | Why it stays |
 | --- | --- |
-| L8 | section 7.2 needs: one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
 | L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |
 
 ---
