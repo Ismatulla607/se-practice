@@ -104,7 +104,7 @@ CP1–CP4 were reconstructed and pushed on 2026-12-11 after the original develop
 | CP2 Design | 2026-12-11 | `81eeb2ab69a0900d049f4f759ffb7bda05996460` | No record | Existing UML and retrospective wireframes preserved |
 | CP3 Prototype | 2026-12-11 | `aea5078e97b32a78a0dadc4b04e5a98c98e1168e` | No record | Original prototype source extracted and committed; original ZIP retained as evidence |
 | CP4 Quality | 2026-12-11 | `9fdb2acfbe073ed68825f6d3100e51976821dfe5` | No record | V2, privacy cleanup and rerun of local QA |
-| CP5 Launch | Pending | Not recorded | No record | Public release not yet performed; owner selected Render |
+| CP5 Launch | 2026-12-12 | 61f945fc561b94ef162b601026da6c884ca77eeb | Deployment and HTTPS | Published on Render Free; verified 21 routes, navigation, assets and security. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -402,7 +402,6 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 | E1 | No public desktop/mobile screenshots: Public release pending. |
 | E2 | No deployed screenshots in kk/ru/en; not substituted with local images. |
 | A1 | Actual partial exchanges retained; full raw transcripts and owner evaluations not complete. |
-| L4 | CP1–CP4 are recorded from Git; CP5 date and hash await the actual release. |
 | L11 | Real automated logs included; independent second-person user test missing. |
 | L13 | Actual review findings and decisions recorded; no separate exact review prompt or owner verification. |
 | L15 | Student-authored 400–600-word reflection required; guide provided separately. |

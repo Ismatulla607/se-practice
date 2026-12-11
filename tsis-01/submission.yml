@@ -24,11 +24,11 @@ counts:
   tests_passed: 14
   exchanges: 5
 checker:
-  pass: 19
-  fail: 7
+  pass: 20
+  fail: 6
   error: 0
-  commit: 2674d82
-  known_fails: [E1, E2, A1, L4, L11, L13, L15]
+  commit: 61f945f
+  known_fails: [E1, E2, A1, L11, L13, L15]
 review_findings:
   - 'FR-06: same-page language routes verified for all 21 pages (T-02).'
   - 'NFR-05: contact validation, CSRF and output escaping verified in three languages (T-09).'
