@@ -1,10 +1,10 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
 **Name:** Dulat Ismatulla  
-**Group:** MON 16:00–19:00 (confirm)  
+**Group:** MON 16:00–19:00  
 **Date:** 2026-12-11
 
-This working report records actual available evidence. Pending activities are explicitly marked; no launch or Git history is asserted.
+This report records CP1–CP4 from the Git history created on 2026-12-11 and the available local QA evidence. Deployment and CP5 remain pending.
 
 ## 1. Setup
 
@@ -15,7 +15,7 @@ This working report records actual available evidence. Pending activities are ex
 | Exact model | GPT-6.2; earlier exchanges: model not displayed |
 | Stack | PHP 8, MySQL, HTML, CSS, JavaScript, Apache |
 | Languages | Kazakh (kk), Russian (ru), English (en) |
-| Hosting | InfinityFree free HTTPS subdomain; public URL not supplied |
+| Hosting | InfinityFree is the required host. Owner selected Render as an alternative; no public URL confirmed yet. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -96,15 +96,15 @@ The baseline below reconstructs the original specification and subsequent design
 
 ### 2.5 Checkpoints
 
-CP1–CP4 checkpoint commits were created and pushed on 2026-12-11 as a retrospective reconstruction of the development process.
+CP1–CP4 were reconstructed and pushed on 2026-12-11 after the original development. CP3 preserves the original delivered prototype; CP5 is reserved for the actual launch. The dates below are Git commit dates, not original development dates.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | 3050d55 | No record | Baseline reconstructed from actual prompt and handout |
-| CP2 Design | 2026-12-11 | 81eeb2a | No record | Existing UML and retrospective wireframes preserved |
-| CP3 Prototype | 2026-12-11 | aea5078 | No record | Original prototype ZIP retained as evidence |
-| CP4 Quality | 2026-12-11 | 9fdb2ac | No record | V2, privacy cleanup and rerun of local QA |
-| CP5 Launch | Pending | Not recorded | No record | InfinityFree launch not yet performed |
+| CP1 Requirements | 2026-12-11 | `3050d55cd9d36be467d62d3a0b873ee49dc4d251` | No record | Baseline reconstructed from actual prompt and handout |
+| CP2 Design | 2026-12-11 | `81eeb2ab69a0900d049f4f759ffb7bda05996460` | No record | Existing UML and retrospective wireframes preserved |
+| CP3 Prototype | 2026-12-11 | `aea5078e97b32a78a0dadc4b04e5a98c98e1168e` | No record | Original prototype source extracted and committed; original ZIP retained as evidence |
+| CP4 Quality | 2026-12-11 | `9fdb2acfbe073ed68825f6d3100e51976821dfe5` | No record | V2, privacy cleanup and rerun of local QA |
+| CP5 Launch | Pending | Not recorded | No record | Public release not yet performed; owner selected Render |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -209,7 +209,7 @@ Wireframes were created retrospectively from the existing design, not before the
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** Committed to se-practice in CP3 (aea5078). The original delivered archive is preserved byte-for-byte at `evidence/local/first-output.zip` with SHA-256 in `first-output.sha256`. Its ZIP comment contains a source identifier `8189f0ddb7a6516af796836f0df7236d49e0d405`; this is archive metadata, not evidence of a pushed CP3 commit.
+**First usable output, committed unchanged:** `aea5078e97b32a78a0dadc4b04e5a98c98e1168e` (CP3 in se-practice; original archive extracted and committed before restoring V2). The original delivered archive is preserved byte-for-byte at `evidence/local/first-output.zip` with SHA-256 in `first-output.sha256`. Its ZIP comment contains a source identifier `8189f0ddb7a6516af796836f0df7236d49e0d405`; this is archive metadata, not evidence of a pushed CP3 commit.
 
 The first user request starting the workflow (not the full adapted implementation specification):
 
@@ -366,7 +366,7 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 | 2 | Keep CSRF, server-side validation and output escaping | accepted | Protect contact submissions and prevent reflected markup | T-09 all three languages |
 | 3 | Retain real admin protection and avoid committing credentials | accepted | Private messages require access control | T-11 and site/SECURITY.md |
 | 4 | Remove unconfirmed employment claims from public content | corrected | Earlier draft included details not confirmed in supplied materials; delete block and update metadata in all languages | site/app/views/pages/about.php and site/app/lang; 117 keys and T-01/T-06 |
-| 5 | Deploy on Render instead of InfinityFree | rejected | Technical option but conflicts with explicit hosting criterion | Course README §2; InfinityFree remains deployment target |
+| 5 | Deploy on Render instead of InfinityFree | rejected | Initially rejected because it conflicts with the hosting criterion; owner subsequently selected Render | Course README §2; Render is a deliberate deviation, not equivalent compliance |
 
 ## 9. Task 8 — deployment and launch
 
@@ -377,10 +377,10 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 | Field | Value |
 | --- | --- |
 | Public URL (https://…) | Not launched; no confirmed public URL. |
-| Final commit | Not available: uploaded ZIP has no se-practice Git metadata. |
+| Final commit | Pending release; current CP4 source commit is `9fdb2acfbe073ed68825f6d3100e51976821dfe5`. |
 | Release tag | Planned: tsis-01-release; not created. |
 | Launch date | Pending |
-| Hosting limitations | InfinityFree free PHP/MySQL; no PHP mail; public/private path separation and TLS must be checked. |
+| Hosting limitations | Course requires InfinityFree; owner selected Render instead. PHP requires a compatible runtime and MySQL connection. HTTPS and public/private paths must be checked. |
 | Known limitations | Database-backed operations untested; browser blocked; school omitted; owner translation review and independent user test pending. |
 
 ### 9.2 Checks on the deployed site
@@ -397,11 +397,10 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No public desktop/mobile screenshots: InfinityFree launch pending. |
+| E1 | No public desktop/mobile screenshots: Public release pending. |
 | E2 | No deployed screenshots in kk/ru/en; not substituted with local images. |
 | A1 | Actual partial exchanges retained; full raw transcripts and owner evaluations not complete. |
-| L4 | No verified checkpoint hashes from se-practice; retrospective plan only. |
-| L7 | Original output archive preserved, but unchanged first commit and complete exact initial prompt not verified. |
+| L4 | CP1–CP4 are recorded from Git; CP5 date and hash await the actual release. |
 | L10 | 14 recorded tests (13 local PASS and one blocked browser attempt); no public deployed-site test. |
 | L11 | Real automated logs included; independent second-person user test missing. |
 | L13 | Actual review findings and decisions recorded; no separate exact review prompt or owner verification. |

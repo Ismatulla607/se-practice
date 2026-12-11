@@ -449,4 +449,4 @@ Engineering annotation: The Render alternative conflicts with the hosting criter
 
 ### My evaluation
 
-Engineering annotation: This matches the handout. The current uploaded ZIP has no repository history, so real checkpoint hashes and the open PR must be recorded from GitHub after pushing.
+Engineering annotation: This matches the handout. CP1–CP4 were subsequently created and pushed to origin/tsis-01 on 2026-12-11. The checkpoint hashes are in report.md. The PR and release are not yet confirmed.
