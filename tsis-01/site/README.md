@@ -4,32 +4,59 @@ KBTU Software Engineering · TSIS #01. A three-language personal website for an 
 
 ## Features
 - English, Russian, Kazakh: Home, About, Projects, Activities, Plans, Contact, Privacy, and HTTP 404. Same-page language switcher, browser language negotiation, hreflang.
-- Responsive portfolio, accessible navigation, dark/light mode, reduced-motion support, CSS/JS animation, local monogram placeholder for a real photo.
+- Warm editorial portfolio with olive and paper tones, accessible responsive navigation, dark/light mode, reduced-motion support, CSS/JS animation, and the supplied portrait (JPEG/WebP). Football, computer games, street workout and American hip-hop appear on Home and Activities.
 - Contact form: database storage (no PHP mail), validation, CSRF, honeypot, per-IP limit of three valid submissions/hour, success redirect.
 - Private admin login and message inbox, password hash, session authentication, login throttling, POST deletion and logout.
 
 ## Structure
-```
-app/                PHP logic, translations, config example
-  lang/             en.php, ru.php, kk.php
-public/             web root (assets, language pages, admin, .htaccess)
-  en/ ru/ kk/       each contains seven pages and 404
-  admin/            login, inbox, logout
-  assets/           CSS, JS, images
-src/site.css        CSS source
+```text
+app/
+  bootstrap.php     Shared database, security and configuration helpers
+  page.php          Public page controller (dispatches selected page)
+  contact.php       Contact form processing and validation
+  projects.php      Project links, order and technology data
+  config.example.php
+  lang/             All page text: en.php, ru.php, kk.php
+  views/
+    pages/          home, about, projects, activities, plans, contact, privacy, 404
+    partials/       Shared header, footer, page heading and project cards
+public/             Web root; only these files are public locally
+  en/ ru/ kk/       Thin entry points for each language; no duplicate page templates
+  admin/            Login, inbox, logout and admin layout
+  assets/
+    css/site.css    Generated production CSS (included)
+    js/             Theme and interaction scripts
+    img/            Profile JPEG/WebP and favicon
+  .htaccess         Apache security and HTTPS rules
+src/site.css        Editable stylesheet (single source of truth)
 database/schema.sql MySQL schema
-tools/              build, translation check, photo optimization, smoke test
-router.php          local server router (404 and protected paths)
-docs/               diagrams and verification
-SECURITY.md         threat model
+tools/              Build, translation check, photo optimization, smoke test
+router.php          Local PHP router
+docs/               Architecture and verification
+SECURITY.md         Threat model
 ```
+
+### Where to make changes
+
+| Change | File or folder |
+|---|---|
+| Personal details, hobbies and wording | `app/lang/` (all three dictionaries) |
+| Home layout | `app/views/pages/home.php` |
+| Activities layout | `app/views/pages/activities.php` |
+| Header or navigation | `app/views/partials/header.php` |
+| Projects, links and technology labels | `app/projects.php` |
+| Colors, typography, mobile styling | `src/site.css` then `npm run build` |
+| Photo | `public/assets/img/profile.jpg` and `profile.webp` |
+| Database configuration | `app/config.php` (private, git-ignored) |
+
+The `public/en`, `public/ru` and `public/kk` folders contain only small route entry points; change the shared template once, not three times.
 
 ## Run locally (macOS)
 
 With PHP 8+, Python 3 for the smoke test, and optionally Node.js to rebuild CSS:
 
 ```sh
-cd ismatulla-portfolio
+cd tsis-01/site
 php -S localhost:8000 -t public router.php
 ```
 
@@ -52,7 +79,7 @@ php tools/check-translations.php
 
 The CSS build copies the dependency-free source stylesheet to the public asset folder. No Tailwind installation is required. All three translation dictionaries have identical keys. Names, GitHub, technology names, and the ID branding are shared. Private admin UI is English. Review the Kazakh and Russian wording before submission.
 
-Add your photo at `public/assets/img/profile.jpg`. For WebP optimization, install ImageMagick (`brew install imagemagick` on macOS) and run `sh tools/optimize-photo.sh`. The website selects WebP via `<picture>` when available. Use a square crop for best results. Without a photo, the original ID monogram is displayed; no artificial likeness is used.
+The supplied photo is already included at `public/assets/img/profile.jpg` and `profile.webp`, resized to fit within 960×1280 and stripped of metadata. To replace it, update `profile.jpg` and regenerate `profile.webp` (otherwise browsers may keep showing the old WebP). For WebP optimization, install ImageMagick (`brew install imagemagick` on macOS) and run `sh tools/optimize-photo.sh`. The website selects WebP via `<picture>` when available. A vertical 3:4 portrait works best with the new layout. Without a photo, the original ID monogram is displayed; no artificial likeness is used.
 
 ## Deploy to InfinityFree
 
@@ -78,13 +105,13 @@ The smoke test expects the supplied local router, a root deployment, and a serve
 
 ## TODO(owner)
 - Review spelling of your name in Russian and Kazakh and all content before publishing.
-- Add your real profile photo and build the optimized WebP file.
+- Review the supplied photo and confirm you are comfortable publishing it.
 - Optionally add your previous school; no school was invented.
 - Confirm Strike Zone and Kaspi Marketplace repository URLs and permission to share team work; verify the English Battle deployment link and Smart Campus repository link.
-- Confirm publication of your non-IT work experience, project descriptions, skills, interests and proposed career goals; add any confirmed extracurricular activities or achievements if desired.
+- Confirm publication of project descriptions, skills, interests and proposed career goals; add any confirmed extracurricular activities or achievements if desired.
 - Configure database and admin email/password hash/IP key; choose whether to publish a separate email.
 - Choose a free hosting subdomain, enable SSL, deploy, and complete MySQL and browser acceptance checks.
-- No AGENTS.md was supplied with the request. If your course has one, review its requirements against this implementation before submission.
+- AGENTS.md was added during the documentation stage; review it before changes.
 
 ## License
-MIT for the original website code. No third-party fonts, icons, scripts or images are bundled. The SVG mark and CSS graphics were created for the site; the system font stack uses the visitor's installed fonts. Project names and university name are descriptive references, not endorsements.
+MIT for the original website code. No third-party fonts, icons or scripts are bundled. The supplied profile photograph is separate from the MIT license for the code. The SVG mark and CSS graphics were created for the site; the system font stack uses the visitor's installed fonts. Project names and university name are descriptive references, not endorsements.

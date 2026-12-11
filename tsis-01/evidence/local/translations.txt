@@ -1,0 +1,1 @@
+PASS: 117 identical translation keys in en/ru/kk

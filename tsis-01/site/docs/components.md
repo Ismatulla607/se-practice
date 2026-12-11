@@ -7,7 +7,11 @@ flowchart TD
     Apache --> Admin[Admin login / inbox / logout]
     Routes --> Bootstrap[Bootstrap / security helpers]
     Admin --> Bootstrap
-    Routes --> Page[Shared page template]
+    Routes --> Page[Shared page controller]
+    Page --> Views[Page templates and shared partials]
+    Page --> Contact[Contact form controller]
+    Contact --> Bootstrap
+    Page --> Projects[Project data]
     Page --> Lang[EN / RU / KK dictionaries]
     Page --> Assets[CSS / JavaScript / local images]
     Page --> Bootstrap

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "T-01",
+    "category": "navigation",
+    "steps": "GET every public route",
+    "expected": "21 HTTP 200",
+    "observed": "21 routes returned HTTP 200",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-02",
+    "category": "language switching",
+    "steps": "Inspect links and language attribute on every page",
+    "expected": "Same page retained in three languages",
+    "observed": "21 pages have correct lang and same-page links to all 3 languages",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-03",
+    "category": "language switching",
+    "steps": "Send three Accept-Language headers",
+    "expected": "Correct 302 redirect",
+    "observed": "Root redirected to en, ru and kk for corresponding headers",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-04",
+    "category": "links",
+    "steps": "Traverse internal anchors and inspect external link rel",
+    "expected": "No broken internal links; safe external tab attributes",
+    "observed": "Internal links returned 200; external new-tab links include noopener and noreferrer; external uptime not checked",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-05",
+    "category": "accessibility",
+    "steps": "Inspect profile picture and image bytes",
+    "expected": "Translated alt and both formats",
+    "observed": "Three translated alt attributes; JPEG and WebP returned valid signatures",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-06",
+    "category": "accessibility",
+    "steps": "Inspect metadata in all languages",
+    "expected": "UTF-8 and translated metadata present",
+    "observed": "21 pages: UTF-8, title, nonempty description",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-07",
+    "category": "responsive layout",
+    "steps": "Inspect viewport and stylesheet breakpoints",
+    "expected": "Responsive rules present (static only)",
+    "observed": "Viewport and 800/520px rules present; visual layout not tested",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-08",
+    "category": "accessibility",
+    "steps": "Inspect semantic controls and stylesheet",
+    "expected": "Labels, skip link, focus and reduced motion rules",
+    "observed": "Contact pages: h1, main, skip link and labels; focus/reduced-motion CSS present (structural check)",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-09",
+    "category": "forms",
+    "steps": "POST invalid data, bad token and honeypot in all languages",
+    "expected": "422, 403, 400; escaped input",
+    "observed": "All three languages: invalid form 422 with escaped preserved value, CSRF 403, honeypot 400",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-10",
+    "category": "error handling",
+    "steps": "POST valid synthetic message without DB",
+    "expected": "Graceful 503 without private error",
+    "observed": "Valid synthetic message with no DB configuration returned 503 and generic error; no persistence tested",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-11",
+    "category": "error handling",
+    "steps": "Try unauthenticated inbox and private paths",
+    "expected": "Redirect and 403",
+    "observed": "Unauthenticated inbox/logout redirected; four private paths denied locally",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-12",
+    "category": "error handling",
+    "steps": "Request unknown paths",
+    "expected": "Localized 404",
+    "observed": "Unknown route returned localized 404 in all three languages",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  },
+  {
+    "id": "T-13",
+    "category": "links",
+    "steps": "GET stylesheet, scripts and mark",
+    "expected": "All assets accessible",
+    "observed": "CSS, two JavaScript files and SVG returned 200",
+    "result": "PASS",
+    "environment": "Local PHP / Python (HTTP or source)"
+  }
+]

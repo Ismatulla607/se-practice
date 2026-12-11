@@ -1,0 +1,2 @@
+<section class="education reveal"><div class="edu-mark">KBTU<span>.</span></div><div><p class="eyebrow"><?=t('education')?></p><h2><?=t('university')?></h2><p><?=t('major')?> · <?=t('year')?></p></div></section><!-- TODO(owner): previous school, if desired -->
+<section class="section"><h2><?=t('coursework')?></h2><div class="detail-grid"><?php for($i=1;$i<=6;$i++):?><article class="detail-card reveal"><span class="mono">0<?=$i?> / <?=t('label_course')?></span><h3><?=t('course'.$i)?></h3><p><?=t('course'.$i.'_desc')?></p></article><?php endfor;?></div></section>

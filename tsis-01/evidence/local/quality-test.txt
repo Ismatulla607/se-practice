@@ -1,0 +1,14 @@
+PASS T-01: 21 routes returned HTTP 200
+PASS T-02: 21 pages have correct lang and same-page links to all 3 languages
+PASS T-03: Root redirected to en, ru and kk for corresponding headers
+PASS T-04: Internal links returned 200; external new-tab links include noopener and noreferrer; external uptime not checked
+PASS T-05: Three translated alt attributes; JPEG and WebP returned valid signatures
+PASS T-06: 21 pages: UTF-8, title, nonempty description
+PASS T-07: Viewport and 800/520px rules present; visual layout not tested
+PASS T-08: Contact pages: h1, main, skip link and labels; focus/reduced-motion CSS present (structural check)
+PASS T-09: All three languages: invalid form 422 with escaped preserved value, CSRF 403, honeypot 400
+PASS T-10: Valid synthetic message with no DB configuration returned 503 and generic error; no persistence tested
+PASS T-11: Unauthenticated inbox/logout redirected; four private paths denied locally
+PASS T-12: Unknown route returned localized 404 in all three languages
+PASS T-13: CSS, two JavaScript files and SVG returned 200
+13/13 local checks passed

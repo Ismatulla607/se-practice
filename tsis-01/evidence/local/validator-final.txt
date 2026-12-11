@@ -1,0 +1,18 @@
+TSIS #01 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and assignment                                                       schema 1, assignment tsis-01
+PASS   D2   student.name and student.group                                              name and group filled
+FAIL   D3   student.student_id                                                          student.student_id is empty
+PASS   D4   student.github                                                              student.github: Ismatulla607
+PASS   D5   assistant.tool                                                              assistant.tool: ChatGPT
+PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: GPT-6.2
+FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.url must be the https:// address; site.final_commit must be a commit hash; site.launch_date must be YYYY-MM-DD, in November or December 2026
+PASS   D8   checker numbers add up                                                      pass + fail + error = 26
+PASS   D9   checker numbers match a run made now                                        declared 16/10/0, a run now gives 16/10/0
+FAIL   D10  checker.commit                                                              checker.commit must be the hash from git rev-parse --short HEAD, got ''
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'E2', 'L4', 'L7', 'L10', 'L11', 'L13', 'L14', 'L15']
+PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
+PASS   D13  review_findings: three, each naming what it is about                        4 review findings
+PASS   D14  honesty block answered                                                      honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=11 fail=3 error=0   (14 checks)

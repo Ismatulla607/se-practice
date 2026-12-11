@@ -1,0 +1,1 @@
+<section class="page-heading reveal"><p class="eyebrow"><span class="status-dot"></span><?=t('label_portfolio')?> / <?=t($page)?></p><h1><?=t($page)?><span class="accent">.</span></h1><p><?=t($page.'_desc')?></p></section>
