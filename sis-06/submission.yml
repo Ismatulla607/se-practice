@@ -28,7 +28,7 @@ checker:
   pass: 19
   fail: 3
   error: 0
-  commit: 2fb8df5
+  commit: 3248737
   known_fails: [L8, L16, L17]
 review_findings:
   - 'finding 1: T9 fractional request accepted; fixed integer validation in code/validation.py'

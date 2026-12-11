@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed   assistant.
 PASS   D7   app: name, language, low-code platform, starting version  StockCheck (python, and Spreadsheet formulas (artifact_tool, free local runtime)), starting from new
 PASS   D8   checker numbers add up                                    pass + fail + error = 22
 PASS   D9   checker numbers match a run made now                      declared 19/3/0, a run now gives 19/3/0
-PASS   D10  checker.commit                                            checker.commit: 2fb8df5
+PASS   D10  checker.commit                                            checker.commit: 3248737
 PASS   D11  known_fails lists exactly what still fails                known_fails matches the checker: ['L8', 'L16', 'L17']
 PASS   D12  counts and decisions match report.md                      counts and decisions filled and match
 PASS   D13  review_findings: three, each naming what it is about      3 review findings
