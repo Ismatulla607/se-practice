@@ -302,6 +302,7 @@ The answer, unedited:
 | Blocker and next step (if NO MERGE) | Request independent classmate review, respond to all questions and collect approval before merging. |
 
 ```text
+* e8111e3 week-13: record issues, test evidence and merge gate
 * 10b3299 week-13: baseline with README and .gitignore
 * 4b9fac8 readme
 ```
@@ -320,11 +321,18 @@ The answer, unedited:
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4) |
+| E1 | no evidence/issues.png |
+| E3 | no evidence/pr-....png |
+| L4 | section 4.3: "app/src/week13-duration.test.ts" is not a file in app/ |
+| L7 | section 7.1 needs: 2+ substantive comments (5+ words) with your answer and what changed (found 0); one answer after **Decision:** - approve, request changes or reject; the reviewer's justification, 5+ words |
+| L8 | section 7.2 needs: the URL of the PR you reviewed; 2+ substantive comments (5+ words) with the author's answer (found 0); one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
+| L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
+| L10 | section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words) |
+| L12 | section 9.4 needs: reviewer |
+| L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |
 
 ---
 
