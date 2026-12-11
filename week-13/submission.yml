@@ -16,17 +16,17 @@ workflow:
   pull_request: 17
   reviewer: serdarishe
   reviewed_pr: https://github.com/Serdarishe/se-practice/pull/22
-  decision: no-merge
+  decision: merged
 counts:
   cases_pass: 7
   findings: 0
   findings_confirmed: 0
 checker:
-  pass: 15
-  fail: 6
+  pass: 17
+  fail: 4
   error: 0
-  commit: 8168260
-  known_fails: [A1, L4, L8, L9, L10, L13]
+  commit: 216704b
+  known_fails: [L8, L9, L10, L13]
 review_findings:
   - 'C3: the feature result includes both the actual 121 minutes and the 120 minute limit.'
   - 'C2: the boundary remains available after the message-only change.'

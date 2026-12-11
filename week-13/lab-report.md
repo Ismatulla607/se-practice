@@ -292,17 +292,23 @@ The answer, unedited:
 | Reviewer questions are answered | yes | GitHub PR #17: 2/2 reviewer comments have author replies. |
 | Human reviewer approves before merge | yes | Serdarishe approved af1c753cf0e1f9e02770d0b5b76251ef7a6df963. |
 
-**Decision:** NO MERGE
+**Decision:** MERGED
 
 | | |
 | --- | --- |
-| Merge commit (if merged) |  |
-| Blocker and next step (if NO MERGE) | All review gates recorded; author must verify the complete five-gate record and merge manually. |
+| Merge commit (if merged) | 216704b57cfc5a3fd90430e99c426c7ab154d07e |
+| Blocker and next step (if NO MERGE) | Merged after all five gates; verified via GitHub. |
 
 ```text
-* 8168260 week-13: add issue screenshot and update evidence
-* 300a6d5 week-13: synchronize checker and declaration
-* e8111e3 week-13: record issues, test evidence and merge gate
+*   216704b Merge pull request #17 from Ismatulla607/fix/duration-feedback
+|\  
+| * af1c753 Add C3 duration feedback regression test (#16)
+| * b370512 Explain the 120-minute limit for long requests (#15)
+* | c80f23d week-13: record mutual human review
+* | 8168260 week-13: add issue screenshot and update evidence
+* | 300a6d5 week-13: synchronize checker and declaration
+* | e8111e3 week-13: record issues, test evidence and merge gate
+|/  
 * 10b3299 week-13: baseline with README and .gitignore
 * 4b9fac8 readme
 ```
@@ -317,14 +323,12 @@ The answer, unedited:
 | Pull request | https://github.com/Ismatulla607/se-practice/pull/17 |
 | Reviewer | Serdarishe (assigned; review pending) |
 | Test result | C1–C7 7/7; both suites passed |
-| Final merge status | NO MERGE |
+| Final merge status | MERGED |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4) |
-| L4 | section 4.3: "app/src/week13-duration.test.ts" is not a file in app/ |
 | L8 | section 7.2 needs: 2+ substantive comments (5+ words) with the author's answer (found 0) |
 | L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
 | L10 | section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words) |
