@@ -296,6 +296,8 @@ T-01–T-13 are executed automated local tests; T-14 records a blocked browser a
 | T-13 | links | GET stylesheet, scripts and mark | All assets accessible | CSS, two JavaScript files and SVG returned 200 | PASS | Local PHP / Python (HTTP or source) |
 | T-14 | browser compatibility | Attempt Chromium page navigation and desktop screenshot | Home opens in Chromium | ERR_BLOCKED_BY_ADMINISTRATOR; visual check could not run | FAIL | Container Chromium (blocked) |
 
+| T-15 | deployed-site | Public HTTPS HTTP checks | Routes, assets, negative forms and private paths | Every language: PASS; Every navigation path: PASS; Every asset (images, fonts, styles): PASS; Form validation and CSRF: PASS; Private paths: PASS | PASS | Python HTTPS client |
+
 ### 7.3 Automated checks
 
 | Tool | What it checked | Result |
@@ -376,10 +378,10 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 
 | Field | Value |
 | --- | --- |
-| Public URL (https://…) | Not launched; no confirmed public URL. |
-| Final commit | Pending release; current CP4 source commit is `9fdb2acfbe073ed68825f6d3100e51976821dfe5`. |
+| Public URL (https://…) | https://dulat-portfolio.onrender.com/ |
+| Final commit | 2674d8292d9efb19645d8d23fe85d861e9b7f63f |
 | Release tag | Planned: tsis-01-release; not created. |
-| Launch date | Pending |
+| Launch date | 2026-12-12 |
 | Hosting limitations | Course requires InfinityFree; owner selected Render instead. PHP requires a compatible runtime and MySQL connection. HTTPS and public/private paths must be checked. |
 | Known limitations | Database-backed operations untested; browser blocked; school omitted; owner translation review and independent user test pending. |
 
@@ -387,10 +389,10 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | FAIL | Not verified: no public URL yet (not a reported live defect). |
-| Every navigation path | FAIL | Not verified: no public URL yet (not a reported live defect). |
-| Every asset (images, fonts, styles) | FAIL | Not verified: no public URL yet (not a reported live defect). |
-| Every form | FAIL | Not verified: no public URL yet (not a reported live defect). |
+| Every language | PASS | 21 routes returned HTTP 200 with expected language, title and language switch links |
+| Every navigation path | PASS | 21 distinct internal navigation paths returned 200 |
+| Every asset (images, fonts, styles) | PASS | 6 local assets accessible; JPEG and WebP signatures verified |
+| Every form | FAIL | PASS: Invalid form and CSRF tested in 3 languages. Successful storage and admin flow require separate manual testing. Full success flow not yet verified by this script. |
 | Mobile layout | FAIL | Not verified: no public URL yet (not a reported live defect). |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
@@ -401,10 +403,8 @@ ChatGPT reviewed the uploaded archive against the assignment requirements and AG
 | E2 | No deployed screenshots in kk/ru/en; not substituted with local images. |
 | A1 | Actual partial exchanges retained; full raw transcripts and owner evaluations not complete. |
 | L4 | CP1–CP4 are recorded from Git; CP5 date and hash await the actual release. |
-| L10 | 14 recorded tests (13 local PASS and one blocked browser attempt); no public deployed-site test. |
 | L11 | Real automated logs included; independent second-person user test missing. |
 | L13 | Actual review findings and decisions recorded; no separate exact review prompt or owner verification. |
-| L14 | No public HTTPS URL, release commit/tag or launch date; public checks pending. |
 | L15 | Student-authored 400–600-word reflection required; guide provided separately. |
 
 ## 10. Reflection

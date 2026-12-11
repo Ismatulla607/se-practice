@@ -20,13 +20,13 @@ PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions,
 PASS   L7   report 5: the first output's commit, the initial prompt, the clean-up                 first output aea5078e97b32a78a0dadc4b04e5a98c98e1168e, prompt, clean-up
 PASS   L8   report 6: 8+ elements in every language; review and encoding                          11 elements in three languages, review and encoding
 PASS   L9   report 7.1: every acceptance criterion traced to a test and a result                  8 criteria traced
-FAIL   L10  report 7.2: 12+ executed tests in the nine categories                                 section 7.2: no test in: deployed-site
+PASS   L10  report 7.2: 12+ executed tests in the nine categories                                 15 tests, nine categories, 14 PASS
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person              section 7.4: a test with another person: what they tried, found, and what you corrected
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
 FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           section 8.2: the review prompt (15+ words)
-FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the public URL
+PASS   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        https://dulat-portfolio.onrender.com/, commit 2674d8292d9efb19645d8d23fe85d861e9b7f63f, deployed checks recorded
 FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 39 words, the task asks for 400-600
 ------------------------------------------------------------------------------
-SUMMARY pass=17 fail=9 error=0   (26 checks)
+SUMMARY pass=19 fail=7 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.
