@@ -214,12 +214,12 @@ Only the too_long message changed, reason code is same and C2/C3 tests pass, so 
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
-| 1 | Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks. |  |  |
-| 2 | The C2 and C3 tests look correct. Is there an existing C7 test confirming that bookings remain unchanged after availability checks? |  |  |
+| 1 | Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks. | You are right, splitting does not guarantee both slots are free. I removed the split advice in 4ad4d09, now the message only says "Choose 120 minutes or less." and the C3 test checks there is no "split". | Current head differs from comment commit; inspect subsequent diff. |
+| 2 | The C2 and C3 tests look correct. Is there an existing C7 test confirming that bookings remain unchanged after availability checks? | Yes, T8 in availability.test.js runs T1-T7 (T5 is 121 min) and then checks bookings are still exactly B1 and B2. So C7 is covered, no change. | no — explanation supplied; reviewed head unchanged |
 
-**Decision:** approve
+**Decision:** pending current-head approval
 
-The change is focused, the booking rules remain unchanged, and the regression tests cover the required duration boundary.
+
 
 ---
 
@@ -227,28 +227,45 @@ The change is focused, the booking rules remain unchanged, and the regression te
 
 ### 8.1 The prompt and the answer
 
-What you sent, exactly (and what you attached: the diff):
+Combined user prompt (the previously supplied PR #17 diff was the review input):
 
 ```text
-(paste here)
+Review my previously supplied diff in read-only mode as a security, performance and test reviewer. Provide findings with files, line numbers, severity and evidence. Do not edit files.
+
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+
+Files: app/src/contract.ts, app/src/booking.ts, app/src/week13-duration.test.ts. Test command: npm test.
 ```
 
-The answer, unedited:
+AI review portion of the answer, unchanged:
 
 ```text
-(paste here)
+**Scope:** PR #17, issues #15 and #16. The supplied diff was reviewed without modifying any source files.
+
+| Reviewer | File and line | Finding | Severity |
+|---|---|---|---|
+| Security | `contract.ts:10` | No credentials or sensitive information introduced. The message includes the requested duration only. | Low |
+| Security | `contract.ts:10` | HTML injection protection cannot be fully verified without inspecting the rendering component. | Low |
+| Performance | `contract.ts:10` | The change introduces only string interpolation, without additional loops, network requests or database operations. | Low |
+| Tests | `week13-duration.test.ts:6–11` | C3 checks the reason code, rejected availability, entered duration, limit and corrective advice. | Low |
+| Tests | `week13-duration.test.ts:14–16` | C2 verifies that exactly 120 minutes remains available. | Low |
+| Tests | `week13-duration.test.ts:18–22` | C7 verifies that existing bookings remain unchanged after the tested request. | Low |
+
+**Review conclusion:** The change is focused on presentation and regression testing. No booking decision changes are visible in the diff. The supplied runtime evidence confirms 35/35 passing tests, unchanged C1–C7 results and a successful production build. Rendering security remains unverified because the rendering component was outside the supplied diff.
 ```
 
 ### 8.2 The findings, classified
 
-**Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
-**Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
+Classifications are bounded to local source/diff checks and recorded test logs; the student should inspect and approve the observations personally.
 
 | Reviewer | Finding | File and line | Severity | Classification | What I checked |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| security | No secrets introduced in the changed message | app/src/contract.ts:10 | low | confirmed | Compared removed and added message in evidence/fix.diff and current contract; only the duration and fixed advice are included. |
+| security | HTML injection protection in renderer not established | app/src/contract.ts:10 | low | unverified | The supplied diff does not include the rendering component; no XSS test was performed. |
+| performance | Only message interpolation added | app/src/contract.ts:10 | low | confirmed | Compared message expressions in the diff; no additional loops or external operations in the changed expression. |
+| tests | C3 checks reason, availability, duration and advice | app/src/week13-duration.test.ts:6 | low | confirmed | Checked assertions in the source and the recorded 35 passing tests. |
+| tests | C2 accepts the exact 120-minute boundary | app/src/week13-duration.test.ts:14 | low | confirmed | Checked boundary assertions and the recorded feature suite output. |
+| tests | C7 protects the tested request against booking mutation | app/src/week13-duration.test.ts:18 | low | confirmed | Checked JSON snapshot assertion and the recorded feature suite output. |
 
 ---
 
@@ -256,16 +273,35 @@ The answer, unedited:
 
 ### 9.1 The agent-task prompt and the answer
 
-What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
+Combined user prompt, including the exact deck wording:
 
 ```text
-(paste here)
+Review my previously supplied diff in read-only mode as a security, performance and test reviewer. Provide findings with files, line numbers, severity and evidence. Do not edit files.
+
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+
+Files: app/src/contract.ts, app/src/booking.ts, app/src/week13-duration.test.ts. Test command: npm test.
 ```
 
-The answer, unedited:
+Agent-task portion of the answer, unchanged:
 
 ```text
-(paste here)
+| Field | Specification |
+|---|---|
+| Goal | Validate issue #16 and the 121-minute feedback from issue #15. |
+| Branch | `validation/121-minute-test` |
+| Allowed files | `app/src/contract.ts`, `app/src/booking.ts` (read-only), `app/src/week13-duration.test.ts` |
+| Allowed commands | `git status`, `git diff`, `git log`, `npm test`, `npm run build` |
+| Runtime limit | 15 minutes |
+| Sandbox | Isolated local branch with fictional booking data |
+| Forbidden | Credentials, production access, unrelated edits, remote writes, direct merge and deployment |
+| Must return | Branch name, focused diff, exact test output and PR description |
+| Approval | Independent human reviewer before merge |
+| Rollback | Discard the isolated validation branch after preserving any required evidence. |
+
+The agent must verify that 121 minutes returns `too_long`, the feedback identifies the 120-minute limit, exactly 120 minutes remains available, and existing bookings are unchanged. It must stop when verification is complete or when the runtime limit is reached and report any blockers.
+
+This is a task specification, not a claim that a background agent has actually executed it.
 ```
 
 ### 9.2 My background-agent task
@@ -300,6 +336,7 @@ The answer, unedited:
 | Blocker and next step (if NO MERGE) | Merged after all five gates; verified via GitHub. |
 
 ```text
+* 8f5e47e week-13: record approved merge and verification
 *   216704b Merge pull request #17 from Ismatulla607/fix/duration-feedback
 |\  
 | * af1c753 Add C3 duration feedback regression test (#16)
@@ -329,9 +366,7 @@ The answer, unedited:
 
 | Check | Why it stays |
 | --- | --- |
-| L8 | section 7.2 needs: 2+ substantive comments (5+ words) with the author's answer (found 0) |
-| L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
-| L10 | section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words) |
+| L8 | section 7.2 needs: one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
 | L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |
 
 ---

@@ -1,6 +1,6 @@
 {
   "url": "https://github.com/Serdarishe/se-practice/pull/22",
-  "head": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a",
+  "head": "4ad4d09e542ba4fc9610038b9be97cef2cc55001",
   "merged": false,
   "comments": [
     {
@@ -8,7 +8,7 @@
       "author": "Ismatulla607",
       "body": "Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks.",
       "path": "week-13/app/src/availability.js",
-      "line": 30,
+      "line": null,
       "in_reply_to_id": null
     },
     {
@@ -18,6 +18,22 @@
       "path": "week-13/app/src/availability.test.js",
       "line": 100,
       "in_reply_to_id": null
+    },
+    {
+      "id": 4893300410,
+      "author": "Serdarishe",
+      "body": "Yes, T8 in availability.test.js runs T1-T7 (T5 is 121 min) and then checks bookings are still exactly B1 and B2. So C7 is covered, no change.",
+      "path": "week-13/app/src/availability.test.js",
+      "line": 100,
+      "in_reply_to_id": 4893185803
+    },
+    {
+      "id": 4893320391,
+      "author": "Serdarishe",
+      "body": "You are right, splitting does not guarantee both slots are free. I removed the split advice in 4ad4d09, now the message only says \"Choose 120 minutes or less.\" and the C3 test checks there is no \"split\".",
+      "path": "week-13/app/src/availability.js",
+      "line": null,
+      "in_reply_to_id": 4893185787
     }
   ],
   "reviews": [
@@ -31,6 +47,18 @@
       "author": "Ismatulla607",
       "state": "APPROVED",
       "body": "The change is focused, the booking rules remain unchanged, and the regression tests cover the required duration boundary.",
+      "commit_id": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a"
+    },
+    {
+      "author": "Serdarishe",
+      "state": "COMMENTED",
+      "body": "",
+      "commit_id": "4ad4d09e542ba4fc9610038b9be97cef2cc55001"
+    },
+    {
+      "author": "Serdarishe",
+      "state": "COMMENTED",
+      "body": "",
       "commit_id": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a"
     }
   ]
