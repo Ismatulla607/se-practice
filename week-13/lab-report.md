@@ -246,7 +246,7 @@ The answer, unedited:
 **Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
 **Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
 
-| Reviewer | Serdarishe |
+| Reviewer | Finding | File and line | Severity | Classification | What I checked |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | | | | | | |
@@ -315,7 +315,7 @@ The answer, unedited:
 | Branch | fix/duration-feedback |
 | Commit IDs | b370512, af1c753 |
 | Pull request | https://github.com/Ismatulla607/se-practice/pull/17 |
-| Reviewer | |
+| Reviewer | Serdarishe (assigned; review pending) |
 | Test result | C1–C7 7/7; both suites passed |
 | Final merge status | NO MERGE |
 
@@ -324,14 +324,12 @@ The answer, unedited:
 | Check | Why it stays |
 | --- | --- |
 | A1 | no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4) |
-| E1 | no evidence/issues.png |
 | E3 | no evidence/pr-....png |
 | L4 | section 4.3: "app/src/week13-duration.test.ts" is not a file in app/ |
 | L7 | section 7.1 needs: 2+ substantive comments (5+ words) with your answer and what changed (found 0); one answer after **Decision:** - approve, request changes or reject; the reviewer's justification, 5+ words |
 | L8 | section 7.2 needs: the URL of the PR you reviewed; 2+ substantive comments (5+ words) with the author's answer (found 0); one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
 | L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
 | L10 | section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words) |
-| L12 | section 9.4 needs: reviewer |
 | L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |
 
 ---

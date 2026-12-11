@@ -4,7 +4,7 @@ FAIL   A1   app/: a test for 121 that checks too_long and a message naming 120  
 PASS   A2   app/README.md: how to set it up and the test command                                             app/README.md: setup and tests
 PASS   A3   app/.gitignore: .env and a generated folder                                                      app/.gitignore: .env and generated files
 PASS   A4   app/ is clean: no .env, dependencies, nested .git or keys; under 10 MB                           clean
-FAIL   E1   evidence/: a real screenshot of the issues (issues.png)                                          no evidence/issues.png
+PASS   E1   evidence/: a real screenshot of the issues (issues.png)                                          evidence/issues.png
 PASS   E2   evidence/: the 121-minute message before and after (before, after)                               before and after
 FAIL   E3   evidence/: a real screenshot of the PR conversation (pr-...)                                     no evidence/pr-....png
 PASS   D1   evidence/fix.diff: app/ only, at most 6 files, a test line with 121, no key                      2 file(s) in app/, the regression test added
@@ -19,9 +19,9 @@ FAIL   L8   report 7.2: the review given: a classmate's PR, 2+ comments, a justi
 FAIL   L9   report 8: the AI review read-only, three reviewers, 3+ findings classified                       section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0)
 FAIL   L10  report 9.1-9.2: the deck's agent-task prompt as sent, the nine-row task                          section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words)
 PASS   L11  report 9.3: five gates, the decision consistent with them, the history                           five gates, NO MERGE, history pasted
-FAIL   L12  report 9.4: the evidence trace, consistent with sections 3-7                                     section 9.4 needs: reviewer
+PASS   L12  report 9.4: the evidence trace, consistent with sections 3-7                                     issue, branch, commits, PR, reviewer and status agree with sections 3-9
 FAIL   L13  report 10: the reflection, 80-150 words, naming an issue, a case or a comment                    section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment
 ------------------------------------------------------------------------------
-SUMMARY pass=11 fail=10 error=0   (21 checks)
+SUMMARY pass=13 fail=8 error=0   (21 checks)
 Every FAIL or ERROR you keep goes in lab-report.md section 9.5 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.
