@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C1",
+    "expected": "invalid_time",
+    "isAvailable": false,
+    "reasonCode": "invalid_time",
+    "message": "Enter a valid time and positive whole duration within the day."
+  },
+  {
+    "id": "C2",
+    "expected": "available",
+    "isAvailable": true,
+    "reasonCode": "available",
+    "message": "Room is available."
+  },
+  {
+    "id": "C3",
+    "expected": "too_long",
+    "isAvailable": false,
+    "reasonCode": "too_long",
+    "message": "121 minutes is too long. The limit is 120 minutes. Choose 120 minutes or less."
+  },
+  {
+    "id": "C4",
+    "expected": "overlap",
+    "isAvailable": false,
+    "reasonCode": "overlap",
+    "message": "Requested time overlaps a booking."
+  },
+  {
+    "id": "C5",
+    "expected": "room_blocked",
+    "isAvailable": false,
+    "reasonCode": "room_blocked",
+    "message": "Room is blocked."
+  },
+  {
+    "id": "C6",
+    "expected": "available",
+    "isAvailable": true,
+    "reasonCode": "available",
+    "message": "Room is available."
+  },
+  {
+    "id": "C7",
+    "expected": "unchanged",
+    "reasonCode": "unchanged",
+    "message": "Bookings [{\"start\":600,\"end\":660},{\"start\":840,\"end\":900}]"
+  }
+]

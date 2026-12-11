@@ -1,0 +1,40 @@
+schema: 1
+week: "13"
+student:
+  name: Dulat Ismatulla
+  student_id:
+  github: Ismatulla607
+assistant:
+  tool: ChatGPT
+  model: GPT-6.2
+project:
+  starting_point: week-12
+  baseline_commit: 10b3299
+  language: ts
+workflow:
+  issues: [15, 16]
+  pull_request: 17
+  reviewer: Serdarishe
+  reviewed_pr:
+  decision: no-merge
+counts:
+  cases_pass: 7
+  findings: 0
+  findings_confirmed: 0
+checker:
+  pass: 0
+  fail: 21
+  error: 0
+  commit: 10b3299
+  known_fails: []
+review_findings:
+  - 'C3: the feature result includes both the actual 121 minutes and the 120 minute limit.'
+  - 'C2: the boundary remains available after the message-only change.'
+  - 'C7: the before and after runs preserve the original booking fixture.'
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
