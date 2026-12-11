@@ -11,3 +11,7 @@ Student code reading, independent reviewer approval, reviewer replies, owner cla
 
 Signed: Dulat Ismatulla (owner confirmation pending)
 Date: 2026-12-12
+
+## Review assistance
+
+ChatGPT drafted the two comments on the classmate’s PR #22 and the replies on PR #17. The student published them using GitHub CLI. Both approvals were submitted by the respective collaborators, not by the assistant. The student must verify the comments and decisions personally. The local synchronization script retrieves actual GitHub evidence; it does not post, approve, push or merge.

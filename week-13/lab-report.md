@@ -197,31 +197,29 @@ Display text only; no booking rule or fixture changes. Human review required bef
 | --- | --- |
 | Reviewer (GitHub username) | Serdarishe |
 
-Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
-
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | toContain('120') is weak, it pass if 120 is anywhere in text. Why not check the full message? | The test checks the reason code, entered duration, limit and corrective advice. Exact string matching would make it more sensitive to minor wording changes. The current assertions cover the required behaviour. | no — explanation supplied; reviewed head unchanged |
+| 2 | bookings is Object.freeze in contract.ts, so it can never change. What does this C7 test really catch? | Object.freeze protects the current implementation, while C7 protects the expected behaviour against future refactoring. The test verifies that availability checks preserve the existing bookings. | no — explanation supplied; reviewed head unchanged |
 
-**Decision:** pending real human review
+**Decision:** approve
 
-<!-- The reviewer's justification, as written on the PR. Write below this line -->
+Only the too_long message changed, reason code is same and C2/C3 tests pass, so I approve.
 
 ### 7.2 The review I gave
 
 | | |
 | --- | --- |
-| The pull request I reviewed (URL) | |
+| The pull request I reviewed (URL) | https://github.com/Serdarishe/se-practice/pull/22 |
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks. |  |  |
+| 2 | The C2 and C3 tests look correct. Is there an existing C7 test confirming that bookings remain unchanged after availability checks? |  |  |
 
-**Decision:** pending real human review
+**Decision:** approve
 
-<!-- My justification, as I wrote it on the PR. Write below this line -->
+The change is focused, the booking rules remain unchanged, and the regression tests cover the required duration boundary.
 
 ---
 
@@ -291,17 +289,19 @@ The answer, unedited:
 | Issue is clear and linked to the PR | yes | #15, #16, PR #17 |
 | Diff is focused; no secrets or unrelated changes | yes | Only the two app files in evidence/fix.diff; dynamic text and regression tests |
 | Required tests pass and evidence is visible | yes | 7/7 cases and both npm test logs; build log |
-| Reviewer questions are answered | no | Independent human review not recorded |
-| Human reviewer approves before merge | no | No verified human approval |
+| Reviewer questions are answered | yes | GitHub PR #17: 2/2 reviewer comments have author replies. |
+| Human reviewer approves before merge | yes | Serdarishe approved af1c753cf0e1f9e02770d0b5b76251ef7a6df963. |
 
 **Decision:** NO MERGE
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | Request independent classmate review, respond to all questions and collect approval before merging. |
+| Merge commit (if merged) |  |
+| Blocker and next step (if NO MERGE) | All review gates recorded; author must verify the complete five-gate record and merge manually. |
 
 ```text
+* 8168260 week-13: add issue screenshot and update evidence
+* 300a6d5 week-13: synchronize checker and declaration
 * e8111e3 week-13: record issues, test evidence and merge gate
 * 10b3299 week-13: baseline with README and .gitignore
 * 4b9fac8 readme
@@ -324,10 +324,8 @@ The answer, unedited:
 | Check | Why it stays |
 | --- | --- |
 | A1 | no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4) |
-| E3 | no evidence/pr-....png |
 | L4 | section 4.3: "app/src/week13-duration.test.ts" is not a file in app/ |
-| L7 | section 7.1 needs: 2+ substantive comments (5+ words) with your answer and what changed (found 0); one answer after **Decision:** - approve, request changes or reject; the reviewer's justification, 5+ words |
-| L8 | section 7.2 needs: the URL of the PR you reviewed; 2+ substantive comments (5+ words) with the author's answer (found 0); one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
+| L8 | section 7.2 needs: 2+ substantive comments (5+ words) with the author's answer (found 0) |
 | L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
 | L10 | section 9.1: the deck's agent-task prompt, exactly as written; 9.1: the answer (50+ words) |
 | L13 | section 10: 0 words, the task asks for 80-150; name an issue (#4), a case (C3) or a review comment |

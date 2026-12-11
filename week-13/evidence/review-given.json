@@ -1,0 +1,37 @@
+{
+  "url": "https://github.com/Serdarishe/se-practice/pull/22",
+  "head": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a",
+  "merged": false,
+  "comments": [
+    {
+      "id": 4893185787,
+      "author": "Ismatulla607",
+      "body": "Does splitting the request into two bookings guarantee that both time slots will be available? The advice could be misleading without separate availability checks.",
+      "path": "week-13/app/src/availability.js",
+      "line": 30,
+      "in_reply_to_id": null
+    },
+    {
+      "id": 4893185803,
+      "author": "Ismatulla607",
+      "body": "The C2 and C3 tests look correct. Is there an existing C7 test confirming that bookings remain unchanged after availability checks?",
+      "path": "week-13/app/src/availability.test.js",
+      "line": 100,
+      "in_reply_to_id": null
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Ismatulla607",
+      "state": "COMMENTED",
+      "body": "Reviewed the duration feedback and regression tests.",
+      "commit_id": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "APPROVED",
+      "body": "The change is focused, the booking rules remain unchanged, and the regression tests cover the required duration boundary.",
+      "commit_id": "b522667e3fec81e3941b8b2dcbbd0d9a407da00a"
+    }
+  ]
+}

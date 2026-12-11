@@ -1,0 +1,87 @@
+{
+  "url": "https://github.com/Ismatulla607/se-practice/pull/17",
+  "head": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963",
+  "merged": false,
+  "comments": [
+    {
+      "id": 4892987028,
+      "author": "Serdarishe",
+      "body": "toContain('120') is weak, it pass if 120 is anywhere in text. Why not check the full message?",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 10,
+      "in_reply_to_id": null
+    },
+    {
+      "id": 4892990879,
+      "author": "Serdarishe",
+      "body": "bookings is Object.freeze in contract.ts, so it can never change. What does this C7 test really catch?",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 18,
+      "in_reply_to_id": null
+    },
+    {
+      "id": 4893128978,
+      "author": "Ismatulla607",
+      "body": "The test also checks the entered duration, reason code and corrective advice. I avoided exact string matching so minor wording changes do not break the test. However, checking the limit phrase directly would make it stronger.",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 10,
+      "in_reply_to_id": 4892987028
+    },
+    {
+      "id": 4893130162,
+      "author": "Ismatulla607",
+      "body": "C7 verifies the contract that availability checks must not change existing bookings. Object.freeze protects the current implementation, while the regression test protects this behaviour against future refactoring.",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 18,
+      "in_reply_to_id": 4892990879
+    },
+    {
+      "id": 4893186848,
+      "author": "Ismatulla607",
+      "body": "The test checks the reason code, entered duration, limit and corrective advice. Exact string matching would make it more sensitive to minor wording changes. The current assertions cover the required behaviour.",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 10,
+      "in_reply_to_id": 4892987028
+    },
+    {
+      "id": 4893189419,
+      "author": "Ismatulla607",
+      "body": "Object.freeze protects the current implementation, while C7 protects the expected behaviour against future refactoring. The test verifies that availability checks preserve the existing bookings.",
+      "path": "week-13/app/src/week13-duration.test.ts",
+      "line": 18,
+      "in_reply_to_id": 4892990879
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Serdarishe",
+      "state": "APPROVED",
+      "body": "Only the too_long message changed, reason code is same and C2/C3 tests pass, so I approve.",
+      "commit_id": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "COMMENTED",
+      "body": "",
+      "commit_id": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "COMMENTED",
+      "body": "",
+      "commit_id": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "COMMENTED",
+      "body": "",
+      "commit_id": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963"
+    },
+    {
+      "author": "Ismatulla607",
+      "state": "COMMENTED",
+      "body": "",
+      "commit_id": "af1c753cf0e1f9e02770d0b5b76251ef7a6df963"
+    }
+  ]
+}
