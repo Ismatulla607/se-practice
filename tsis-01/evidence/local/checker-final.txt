@@ -14,7 +14,7 @@ FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases       
 PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 10 FR, 7 NFR, seven qualities
 PASS   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         8 stories, 8 criteria
-FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.5: the date, the commit hash and what changed for CP1, CP2, CP3, CP4, CP5
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.5: the date, the commit hash and what changed for CP5
 PASS   L5   report 3: inventory with sources, details classified, five risks, contact             9 items, 8 details, five risks, contact
 PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse            sitemap, wireframes, diagrams, architecture, 4 decisions, reuse
 FAIL   L7   report 5: the first output's commit, the initial prompt, the clean-up                 section 5.1: the commit hash of the first output

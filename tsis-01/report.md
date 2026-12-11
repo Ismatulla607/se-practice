@@ -96,14 +96,14 @@ The baseline below reconstructs the original specification and subsequent design
 
 ### 2.5 Checkpoints
 
-No original checkpoint commits were supplied. This is an honest retrospective record; fill actual Git hashes after committing, not invented historical hashes.
+CP1–CP4 checkpoint commits were created and pushed on 2026-12-11 as a retrospective reconstruction of the development process.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 (documentation) | Not recorded | No record | Baseline reconstructed from actual prompt and handout |
-| CP2 Design | 2026-12-11 (documentation) | Not recorded | No record | Existing UML and retrospective wireframes preserved |
-| CP3 Prototype | 2026-12-07 (archive supplied in chat) | Not recorded | No record | Original prototype ZIP retained as evidence |
-| CP4 Quality | 2026-12-11 | Not recorded | No record | V2, privacy cleanup and rerun of local QA |
+| CP1 Requirements | 2026-12-11 | 3050d55 | No record | Baseline reconstructed from actual prompt and handout |
+| CP2 Design | 2026-12-11 | 81eeb2a | No record | Existing UML and retrospective wireframes preserved |
+| CP3 Prototype | 2026-12-11 | aea5078 | No record | Original prototype ZIP retained as evidence |
+| CP4 Quality | 2026-12-11 | 9fdb2ac | No record | V2, privacy cleanup and rerun of local QA |
 | CP5 Launch | Pending | Not recorded | No record | InfinityFree launch not yet performed |
 
 ## 3. Task 2 — content, privacy and ethics
@@ -209,7 +209,7 @@ Wireframes were created retrospectively from the existing design, not before the
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** Not verified in se-practice. The original delivered archive is preserved byte-for-byte at `evidence/local/first-output.zip` with SHA-256 in `first-output.sha256`. Its ZIP comment contains a source identifier `8189f0ddb7a6516af796836f0df7236d49e0d405`; this is archive metadata, not evidence of a pushed CP3 commit.
+**First usable output, committed unchanged:** Committed to se-practice in CP3 (aea5078). The original delivered archive is preserved byte-for-byte at `evidence/local/first-output.zip` with SHA-256 in `first-output.sha256`. Its ZIP comment contains a source identifier `8189f0ddb7a6516af796836f0df7236d49e0d405`; this is archive metadata, not evidence of a pushed CP3 commit.
 
 The first user request starting the workflow (not the full adapted implementation specification):
 
