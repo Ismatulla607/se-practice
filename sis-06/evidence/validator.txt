@@ -1,0 +1,18 @@
+SIS #06 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and assignment                                     schema 1, assignment sis-06
+PASS   D2   student.name and student.group                            name and group filled
+FAIL   D3   student.student_id                                        student.student_id is empty
+PASS   D4   student.github                                            student.github: Ismatulla607
+PASS   D5   assistant.tool                                            assistant.tool: ChatGPT
+PASS   D6   assistant.model is an exact model name or not displayed   assistant.model: GPT-6.2
+PASS   D7   app: name, language, low-code platform, starting version  StockCheck (python, and Spreadsheet formulas (artifact_tool, free local runtime)), starting from new
+PASS   D8   checker numbers add up                                    pass + fail + error = 22
+PASS   D9   checker numbers match a run made now                      declared 19/3/0, a run now gives 19/3/0
+PASS   D10  checker.commit                                            checker.commit: 3248737
+PASS   D11  known_fails lists exactly what still fails                known_fails matches the checker: ['L8', 'L16', 'L17']
+PASS   D12  counts and decisions match report.md                      counts and decisions filled and match
+PASS   D13  review_findings: three, each naming what it is about      3 review findings
+PASS   D14  honesty block answered                                    honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=13 fail=1 error=0   (14 checks)

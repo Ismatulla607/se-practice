@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T1",
+    "observed": "AVAILABLE",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T2",
+    "observed": "INSUFFICIENT",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T3",
+    "observed": "INSUFFICIENT",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T4",
+    "observed": "AVAILABLE",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T5",
+    "observed": "INVALID_REQUEST",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T6",
+    "observed": "INVALID_REQUEST",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T7",
+    "observed": "AVAILABLE",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T8",
+    "observed": "STOCK_UNAVAILABLE",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T9",
+    "observed": "INVALID_REQUEST",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T10",
+    "observed": "INVALID_REQUEST",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T11",
+    "observed": "INVALID_REQUEST",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T12",
+    "observed": "STOCK_UNAVAILABLE",
+    "verdict": "PASS"
+  }
+]
