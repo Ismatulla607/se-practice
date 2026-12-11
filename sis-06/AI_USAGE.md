@@ -1,38 +1,31 @@
 # AI Usage Disclosure — SIS #06
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+Level D (AI-integrated). This is an assistant-prepared project for student inspection and approval, not a claim that the student independently performed the work.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | code-based implementation (Task 2) | |
-| | | read-only code review (Task 5) | none — "do not modify files" |
-| | | | |
+| ChatGPT | GPT-6.2; plan not used to make hosting or builder purchases | Contract, source, tests, spreadsheet formulas, security analysis, documentation | code/, lowcode/, evidence/, tests/run_code.py, tests/cases.json, tests/contract.md, report.md, submission.yml |
+| ChatGPT | GPT-6.2 | Read-only self-review of initial code and tests, followed by separate fixes | None during code inspection; later fixes recorded separately in evidence/fix-*.diff |
 
-**The low-code platform's built-in AI:** not used / used for:
-<!-- Say what it generated, and what you changed afterwards. -->
+**The low-code platform's built-in AI:** not used. Formula cells were generated with ChatGPT and executed by the local spreadsheet engine.
 
-**The code review ran in a mode where the assistant could not modify files, and `git status`
-showed no change afterwards:** yes / no
+**Review mode:** read-only source inspection in the assistant session; not a separate student-authored review conversation. No independent student review is asserted.
 
-**Every finding in report.md §6.2 was labelled after I opened the file or ran the case myself:** yes / no
+**Findings verified personally by the student:** no, pending. The assistant reproduced two failing cases and inspected the remaining findings.
 
-**The eight test cases in report.md §5 were written before I built either version:** yes / no
+**Tests written before implementation:** yes, in the assistant's temporary Git history. The staged import preserves the order of actual development changes.
 
-**No simulated or mocked result is counted as PASS:** yes / no
+**No simulated or mocked result counted as PASS:** yes. Both runtimes calculated the observed outputs. Cloud spreadsheet import is not verified.
 
-**I tested only my own application, on my own machine or my own free account:** yes / no
+**Only own application tested:** yes, local fictional app and workbook only.
 
-**The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision
-and the reflection are my own judgement, written by me:** yes / no
+**Acceptance criteria, labels, verdicts, threat model, selection, decision and reflection are student-authored:** no. The assistant proposed criteria and engineering judgments; student approval and own reflection remain required.
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
+**Outputs from real runs:** yes, the test logs and diffs are captured from actual commands, not manufactured. The workbook evidence is a formula-engine render, not an account screenshot.
 
-**No real credentials, payment details, student records or personal data are anywhere in `sis-06/`:** yes / no
+**No real credentials or customer/student records in application:** yes. Student metadata belongs only in submission declaration; keep the ID private if the repository is public.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything accepted without fully understanding it:** student to assess after reading validation.py and the nested spreadsheet IF formulas.
 
-Signed: <your name>
-Date:
+Prepared for Dulat Ismatulla; student signature pending.
+Date: 2026-12-12.
