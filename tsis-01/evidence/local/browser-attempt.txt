@@ -1,0 +1,1 @@
+Chromium navigation: net::ERR_BLOCKED_BY_ADMINISTRATOR (local URL); no browser screenshots or visual results obtained.

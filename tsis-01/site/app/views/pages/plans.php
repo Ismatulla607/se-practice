@@ -1,0 +1,1 @@
+<div class="detail-grid"><?php for($i=1;$i<=3;$i++): ?><article class="detail-card reveal"><span class="mono">0<?=$i?> / <?=t('label_plan')?></span><h2><?=t('plan'.$i)?></h2><p><?=t('plan'.$i.'_desc')?></p></article><?php endfor; ?></div>

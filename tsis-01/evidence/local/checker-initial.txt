@@ -1,0 +1,32 @@
+TSIS #01 - vibe-coded personal website
+
+PASS   W1   site/: an entry page and a README                                                     site/public/index.php, site/README.md
+PASS   W2   site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB               clean, 0.7 MB
+PASS   W3   no student ID or phone number in site/ or in the public URL                           no student ID or phone number found
+PASS   W4   site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria  site/AGENTS.md covers scope, commands, conventions, acceptance criteria
+PASS   W5   site/: English and two more languages declared                                        languages: en, kk, ru
+PASS   W6   site/: UTF-8, a page title, an alt text on every image                                UTF-8, a title, every image with alt
+PASS   D1   design/: a use-case or sequence and a component or class diagram, as source           2 diagram source(s): design/component.md, design/sequence.md
+PASS   D2   design/: desktop and mobile wireframes                                                desktop and mobile wireframes
+FAIL   E1   evidence/: launch screenshots, desktop and mobile                                     no real screenshot evidence/launch-desktop or launch-mobile.png
+FAIL   E2   evidence/: one screenshot per language                                                evidence/lang-<code>.png for three languages (found none)
+FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review
+FAIL   L1   report 1: platform (free), assistant, model, stack, languages, hosting                section 1 needs: vibe-coding platform, assistant, exact model, stack, languages, hosting
+FAIL   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              section 2.1: target audience, user goals, scope, constraints, risks, exclusions; 2.2: 0 FR, 8 needed; 2.2: 0 NFR, 6 needed
+FAIL   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         section 2.3: 0 stories, 6 needed
+FAIL   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           section 2.4: 3+ items with must / should / could and an iteration number, 2+ iterations (found 0 items, 0 iterations); 2.5: the date, the commit hash and what changed for CP1, CP2, CP3, CP4, CP5
+FAIL   L5   report 3: inventory with sources, details classified, five risks, contact             section 3.1: 5+ items, each with its source and owner and its licence or permission (found 0); 3.2: 5+ details as public / private / omitted, at least one omitted (found 0); 3.3: oversharing, copyright, false claims, bias, account security; 3.4: the contact method and why it is safe (8+ words)
+FAIL   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse            section 4.1: the sitemap (3+ lines); 4.1: the wireframe files; 4.2: the two diagram files
+FAIL   L7   report 5: the first output's commit, the initial prompt, the clean-up                 section 5.1: the commit hash of the first output; 5.1: the exact initial prompt (30+ words); 5.2: unused code, placeholder, fabricated, exposed secrets, unnecessary packages
+FAIL   L8   report 6: 8+ elements in every language; review and encoding                          section 6.1: 0 elements in all three languages, 8 needed; 6.1: no element of kind navigation, button, validation, metadata; 6.2: how i reviewed, how the switch, lang, utf-8
+FAIL   L9   report 7.1: every acceptance criterion traced to a test and a result                  section 7.1: no acceptance criteria in 2.3 to trace
+FAIL   L10  report 7.2: 12+ executed tests in the nine categories                                 section 7.2: 0 executed tests (category, steps, expected, observed, PASS / FAIL, environment), 12 needed; no test in: navigation, language switching, responsive layout, links, forms, accessibility, browser compatibility, error handling, deployed-site
+FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person              section 7.3: an automated check and its real output (2+ lines); 7.4: a test with another person: what they tried, found, and what you corrected
+FAIL   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               section 7.5: status and evidence for https, input validation, secret handling, authentication, graceful failure, backup
+FAIL   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           section 8.1: requirements, repository map, constraints, relevant files; 8.2: the review prompt (15+ words); 8.3: 3 accepted, 1 corrected, 1 rejected with reasons and evidence (found 0 / 0 / 0)
+FAIL   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        section 9.1: the public URL; 9.1: the final commit hash; 9.1: release tag, launch date, hosting limitations, known limitations; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile
+FAIL   L15  report 10: the reflection, 400-600 words                                              section 10: 0 words, the task asks for 400-600
+------------------------------------------------------------------------------
+SUMMARY pass=8 fail=18 error=0   (26 checks)
+Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
+One you report and explain costs you nothing extra. One you hide costs the whole criterion.

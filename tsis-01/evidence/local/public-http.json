@@ -1,0 +1,31 @@
+{
+  "url": "https://dulat-portfolio.onrender.com/",
+  "checked_at": "2026-12-11T19:02:12.066988+00:00",
+  "results": [
+    {
+      "check": "Every language",
+      "result": "PASS",
+      "detail": "21 routes returned HTTP 200 with expected language, title and language switch links"
+    },
+    {
+      "check": "Every navigation path",
+      "result": "PASS",
+      "detail": "21 distinct internal navigation paths returned 200"
+    },
+    {
+      "check": "Every asset (images, fonts, styles)",
+      "result": "PASS",
+      "detail": "6 local assets accessible; JPEG and WebP signatures verified"
+    },
+    {
+      "check": "Form validation and CSRF",
+      "result": "PASS",
+      "detail": "Invalid form and CSRF tested in 3 languages. Successful storage and admin flow require separate manual testing."
+    },
+    {
+      "check": "Private paths",
+      "result": "PASS",
+      "detail": "4 private paths returned 403 or 404"
+    }
+  ]
+}
