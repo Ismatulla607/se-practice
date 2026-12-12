@@ -3,11 +3,19 @@ declare(strict_types=1);
 const LANGS = ['en','ru','kk'];
 const PAGES = ['home','about','projects','activities','plans','contact','privacy','404'];
 $config = is_file(__DIR__.'/config.php') ? require __DIR__.'/config.php' : [];
-function cfg(string $key, mixed $default = ''): mixed { global $config; return $config[$key] ?? $default; }
+// PORTFOLIO_POSTGRES_SUPPORT: runtime secrets override local config.
+function cfg(string $key, mixed $default = ''): mixed {
+    global $config;
+    $env = getenv(strtoupper($key));
+    return $env !== false ? $env : ($config[$key] ?? $default);
+}
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function url(string $path = ''): string { return rtrim((string)cfg('base_path'), '/').'/'.ltrim($path,'/'); }
 function page_url(string $lang, string $page): string { return url($lang.'/'.($page === 'home' ? '' : $page.'/')); }
-function secure_request(): bool { return !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off'; }
+function secure_request(): bool {
+    return (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+        || (getenv('RENDER') === 'true' && strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+}
 function session_open(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;
     ini_set('session.use_strict_mode','1'); ini_set('session.use_only_cookies','1');
@@ -22,29 +30,50 @@ function redirect(string $to, int $code=303): never { header('Location: '.$to,tr
 function db(): PDO {
     static $pdo;
     if ($pdo instanceof PDO) return $pdo;
-    if (!cfg('db_name') || !cfg('db_user') || strlen((string)cfg('ip_key')) < 32) throw new RuntimeException('Missing configuration');
-    $pdo = new PDO('mysql:host='.cfg('db_host').';dbname='.cfg('db_name').';charset=utf8mb4', (string)cfg('db_user'), (string)cfg('db_password'), [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
-    $pdo->exec("SET time_zone = '+00:00'");
+    if (strlen((string)cfg('ip_key')) < 32) throw new RuntimeException('Missing configuration');
+    $options = [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES=>false];
+    $databaseUrl = (string)cfg('database_url');
+    if ($databaseUrl !== '') {
+        $u = parse_url($databaseUrl);
+        if (!$u || !in_array($u['scheme'] ?? '', ['postgres','postgresql'], true) || !isset($u['host'], $u['user'], $u['pass'], $u['path'])) throw new RuntimeException('Invalid database configuration');
+        $host = $u['host']; $name = rawurldecode(ltrim($u['path'], '/')); $port = (int)($u['port'] ?? 5432);
+        if (!preg_match('/^[a-zA-Z0-9.-]+$/D', $host) || !preg_match('/^[a-zA-Z0-9_-]+$/D', $name) || $port < 1 || $port > 65535) throw new RuntimeException('Invalid database configuration');
+        $pdo = new PDO("pgsql:host=$host;port=$port;dbname=$name;sslmode=require;connect_timeout=10", rawurldecode($u['user']), rawurldecode($u['pass']), $options);
+        $pdo->exec("SET TIME ZONE 'UTC'");
+    } else {
+        if (!cfg('db_name') || !cfg('db_user')) throw new RuntimeException('Missing configuration');
+        $pdo = new PDO('mysql:host='.cfg('db_host').';dbname='.cfg('db_name').';charset=utf8mb4', (string)cfg('db_user'), (string)cfg('db_password'), $options);
+        $pdo->exec("SET time_zone = '+00:00'");
+    }
     return $pdo;
 }
-function ip_hash(): string { return hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'), (string)cfg('ip_key')); }
+function ip_hash(): string {
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    // Render's public Cloudflare ingress overwrites CF-Connecting-IP.
+    $forwarded = (string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '');
+    if (getenv('RENDER') === 'true' && filter_var($forwarded, FILTER_VALIDATE_IP)) $ip = $forwarded;
+    return hash_hmac('sha256', $ip, (string)cfg('ip_key'));
+}
 function text_len(string $s): int { return preg_match_all('/./us',$s,$m) ?: 0; }
 function valid_text(string $s,int $max): bool { return strlen($s)<=4*$max && preg_match('//u',$s)===1 && text_len($s)>=1 && text_len($s)<=$max && !str_contains($s,"\0"); }
 // Serializes submissions from a single IP and scope; the attempt and action commit together.
 function limited(string $scope,int $limit,callable $action): bool {
     $table = match($scope) {'contact'=>'contact_attempts','login'=>'login_attempts',default=>throw new LogicException('Invalid scope')};
     $pdo=db(); $ip=ip_hash();
+    $pg = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'pgsql';
+    $cutoff = $pg ? "CURRENT_TIMESTAMP - INTERVAL '1 hour'" : 'UTC_TIMESTAMP() - INTERVAL 1 HOUR';
+    $lock = $pg ? 'INSERT INTO rate_locks (scope,ip_hash) VALUES (?,?) ON CONFLICT (scope,ip_hash) DO UPDATE SET touched_at=CURRENT_TIMESTAMP' : 'INSERT INTO rate_locks (scope,ip_hash) VALUES (?,?) ON DUPLICATE KEY UPDATE touched_at=CURRENT_TIMESTAMP';
     $pdo->beginTransaction();
     try {
-        $s=$pdo->prepare('INSERT INTO rate_locks (scope,ip_hash) VALUES (?,?) ON DUPLICATE KEY UPDATE touched_at=CURRENT_TIMESTAMP'); $s->execute([$scope,$ip]);
-        $s=$pdo->prepare("SELECT COUNT(*) FROM $table WHERE ip_hash=? AND created_at > UTC_TIMESTAMP() - INTERVAL 1 HOUR"); $s->execute([$ip]);
+        $s=$pdo->prepare($lock); $s->execute([$scope,$ip]);
+        $s=$pdo->prepare("SELECT COUNT(*) FROM $table WHERE ip_hash=? AND created_at > $cutoff"); $s->execute([$ip]);
         if ((int)$s->fetchColumn()>=$limit) { $pdo->rollBack(); return false; }
         $s=$pdo->prepare("INSERT INTO $table (ip_hash) VALUES (?)"); $s->execute([$ip]);
         $action($pdo); $pdo->commit();
     } catch(Throwable $ex) { if($pdo->inTransaction()) $pdo->rollBack(); throw $ex; }
     // Best-effort bounded cleanup after releasing the per-IP lock.
-    try { $pdo->exec("DELETE FROM $table WHERE created_at <= UTC_TIMESTAMP() - INTERVAL 1 HOUR LIMIT 500"); } catch(Throwable $ex) { error_log('Portfolio rate cleanup failed'); }
-    try { $pdo->exec("DELETE FROM rate_locks WHERE touched_at <= UTC_TIMESTAMP() - INTERVAL 1 HOUR LIMIT 500"); } catch(Throwable $ex) { error_log('Portfolio lock cleanup failed'); }
+    try { $pdo->exec($pg ? "DELETE FROM $table WHERE id IN (SELECT id FROM $table WHERE created_at <= $cutoff LIMIT 500)" : "DELETE FROM $table WHERE created_at <= $cutoff LIMIT 500"); } catch(Throwable $ex) { error_log('Portfolio rate cleanup failed'); }
+    if (!$pg) try { $pdo->exec("DELETE FROM rate_locks WHERE touched_at <= $cutoff LIMIT 500"); } catch(Throwable $ex) { error_log('Portfolio lock cleanup failed'); }
     return true;
 }
 function admin_required(): void {
